@@ -1,0 +1,12 @@
+id,tile_id,sector_id,title,status,grade,tid_code,provenance_direct,lat,lon,depth_m,evidence_count,evidence_families,route_target,strange_flag,kill_reason,record_hash
+BEN-GOM-001,EA2K-R6609-C04479,GOM-S01,Rectangular Scour Mound + Dipole,graded,A+,11,True,28.7412,-88.2154,1428.0,4,acoustic_backscatter;gravity_magnetic_residual;multibeam_bathymetry;repeat_pass_diff,Pelagos,True,,d3980678dca5
+BEN-GOM-002,EA2K-R6596-C04517,GOM-S01,Persistent Gas-Plume Ring Mound,graded,A+,11,True,28.5128,-87.6409,1895.0,4,acoustic_backscatter;gravity_magnetic_residual;multibeam_bathymetry;water_column_flare,,True,,8ad7648599a8
+BEN-GOM-003,EA2K-R6633-C04524,GOM-S01,Stepped Paleo-Shoreline Terrace Arc,graded,B+,11,True,29.1844,-86.8821,94.0,3,acoustic_backscatter;multibeam_bathymetry;repeat_pass_diff,Chthonos,True,,5d70c2fc0d1d
+BEN-GOM-004,EA2K-R6586-C04551,GOM-S01,Unexplained Mid-Water Acoustic Knot,watchlist,,11,True,28.329,-87.1055,2240.0,1,water_column_flare,,True,,a90d055129ab
+BEN-GOM-005,EA2K-R6620-C04454,GOM-S01,Solitary High-Backscatter Patch,watchlist,,11,True,28.9522,-88.5401,612.0,1,acoustic_backscatter,,True,,b8afc4fb1e4a
+BEN-GOM-010,EA2K-R6606-C04471,GOM-S01,Charted Platform Debris Mound,catalog_dedup,,11,True,28.7002,-88.4105,1360.0,2,gravity_magnetic_residual;multibeam_bathymetry,,False,Deduplicated against known catalog feature: NOAA AWOIS Charted Debris #412,c256a5dc8d0e
+BEN-GOM-011,EA2K-R6581-C04562,GOM-S01,Abyssal Mud Apron (Null),honest_null,,11,True,28.25,-86.95,2315.0,0,,,False,,7bf7230de9ea
+BEN-GOM-006,EA2K-R6601-C04495,GOM-S01,Along-Track Central Ridge,killed,,11,True,28.6041,-88.0122,1580.0,1,multibeam_bathymetry,,False,Nadir stripe artifact (along-track ridge ratio 3.90 > 2.50),ce8c5bf0bb10
+BEN-GOM-007,EA2K-R6592-C04532,GOM-S01,Cross-Track Bow Curvature,killed,,11,True,28.441,-87.392,2010.0,1,multibeam_bathymetry,,False,Sound-velocity refraction bow (cross-track R² 0.91 > 0.78),8358428a4df3
+BEN-GOM-008,EA2K-R6616-C04522,GOM-S01,Survey-Line Overlap Step,killed,,11,True,28.8819,-87.2114,1120.0,1,multibeam_bathymetry,,False,Swath seam discontinuity (2.70 m overlap step > 1.80 m),1d144d82eacb
+BEN-GOM-009,EA2K-R6577-C04586,GOM-S01,Satellite-Gravity Predicted Bump,killed,,40,False,28.1805,-86.52,2490.0,0,,,False,Hard provenance mask excluded indirect/unknown cell (TID 40: Indirect / predicted (masked)),b9d728cc2fbf

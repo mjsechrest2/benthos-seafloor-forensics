@@ -1,0 +1,33 @@
+{
+  "program": "Benthos",
+  "version": "v1.0",
+  "seed": 20261218,
+  "total_cases": 120,
+  "positive_controls": {
+    "passed": 20,
+    "total": 20,
+    "recall": 1.0
+  },
+  "artifact_kills": {
+    "killed": 60,
+    "total": 60,
+    "kill_rate": 1.0
+  },
+  "indirect_tid_masks": {
+    "masked": 15,
+    "total": 15,
+    "mask_rate": 1.0
+  },
+  "watchlist_capture": {
+    "captured": 15,
+    "total": 15,
+    "capture_rate": 1.0
+  },
+  "honest_null_accuracy": {
+    "passed": 10,
+    "total": 10,
+    "rate": 1.0
+  },
+  "false_positive_grades": 0,
+  "fpr_graded": 0.0
+}

@@ -1,0 +1,86 @@
+{
+  "source_program": "Benthos",
+  "version": "v1.0",
+  "target_program": "Chthonos",
+  "count": 1,
+  "records": [
+    {
+      "id": "BEN-GOM-003",
+      "tile_id": "EA2K-R6633-C04524",
+      "sector_id": "GOM-S01",
+      "title": "Stepped Paleo-Shoreline Terrace Arc",
+      "status": "graded",
+      "grade": "B+",
+      "tid_code": 11,
+      "tid_label": "TID 11: Multibeam echo-sounder",
+      "provenance_direct": true,
+      "lat": 29.1844,
+      "lon": -86.8821,
+      "depth_m": 94.0,
+      "evidence_families": [
+        "acoustic_backscatter",
+        "multibeam_bathymetry",
+        "repeat_pass_diff"
+      ],
+      "evidence_count": 3,
+      "kill_reason": null,
+      "route_target": "Chthonos",
+      "mystery_summary": "A flat-topped submerged bench mirrors Holocene shelf gradients, backed by coarse-grain backscatter contrast and repeat-pass scour stability.",
+      "strange_flag": true,
+      "falsification_checklist": [
+        {
+          "check": "Direct GEBCO TID (10\u201317)",
+          "passed": true
+        },
+        {
+          "check": "No nadir stripe artifact",
+          "passed": true
+        },
+        {
+          "check": "No sound-velocity refraction",
+          "passed": true
+        },
+        {
+          "check": "No swath seam step",
+          "passed": true
+        },
+        {
+          "check": "Not in existing catalog",
+          "passed": true
+        },
+        {
+          "check": "\u22652 independent evidence families",
+          "passed": true
+        }
+      ],
+      "is_synthetic_calibration": true,
+      "raw_profile": [
+        98,
+        97,
+        96,
+        94,
+        94,
+        94,
+        93,
+        91,
+        90,
+        90,
+        89
+      ],
+      "residual_profile": [
+        -0.4,
+        -0.2,
+        0.5,
+        2.2,
+        2.9,
+        2.7,
+        1.6,
+        0.4,
+        0.0,
+        -0.1,
+        -0.2
+      ],
+      "record_hash": "5d70c2fc0d1d"
+    }
+  ]
+}

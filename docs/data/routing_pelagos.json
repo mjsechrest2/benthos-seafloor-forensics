@@ -1,0 +1,87 @@
+{
+  "source_program": "Benthos",
+  "version": "v1.0",
+  "target_program": "Pelagos",
+  "count": 1,
+  "records": [
+    {
+      "id": "BEN-GOM-001",
+      "tile_id": "EA2K-R6609-C04479",
+      "sector_id": "GOM-S01",
+      "title": "Rectangular Scour Mound + Dipole",
+      "status": "graded",
+      "grade": "A+",
+      "tid_code": 11,
+      "tid_label": "TID 11: Multibeam echo-sounder",
+      "provenance_direct": true,
+      "lat": 28.7412,
+      "lon": -88.2154,
+      "depth_m": 1428.0,
+      "evidence_families": [
+        "acoustic_backscatter",
+        "gravity_magnetic_residual",
+        "multibeam_bathymetry",
+        "repeat_pass_diff"
+      ],
+      "evidence_count": 4,
+      "kill_reason": null,
+      "route_target": "Pelagos",
+      "mystery_summary": "A crisp 90 m rectangular relief rises 6.4 m above a flat mud apron, aligned with a sharp ferrous magnetic dipole and high-reflectivity backscatter rim.",
+      "strange_flag": true,
+      "falsification_checklist": [
+        {
+          "check": "Direct GEBCO TID (10\u201317)",
+          "passed": true
+        },
+        {
+          "check": "No nadir stripe artifact",
+          "passed": true
+        },
+        {
+          "check": "No sound-velocity refraction",
+          "passed": true
+        },
+        {
+          "check": "No swath seam step",
+          "passed": true
+        },
+        {
+          "check": "Not in existing catalog",
+          "passed": true
+        },
+        {
+          "check": "\u22652 independent evidence families",
+          "passed": true
+        }
+      ],
+      "is_synthetic_calibration": true,
+      "raw_profile": [
+        1434,
+        1433,
+        1432,
+        1428,
+        1422,
+        1421,
+        1422,
+        1428,
+        1431,
+        1433,
+        1434
+      ],
+      "residual_profile": [
+        0.1,
+        0.2,
+        0.4,
+        2.8,
+        6.1,
+        6.4,
+        6.0,
+        2.5,
+        0.3,
+        0.1,
+        0.0
+      ],
+      "record_hash": "d3980678dca5"
+    }
+  ]
+}

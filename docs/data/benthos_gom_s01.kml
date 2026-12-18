@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Benthos v1.0 — GOM-S01</name>
+    <Placemark>
+      <name>BEN-GOM-001 Rectangular Scour Mound + Dipole</name>
+      <description>GRADED | Grade: A+ | TID 11: Multibeam echo-sounder | A crisp 90 m rectangular relief rises 6.4 m above a flat mud apron, aligned with a sharp ferrous magnetic dipole and high-reflectivity backscatter rim.</description>
+      <Point><coordinates>-88.2154,28.7412,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>BEN-GOM-002 Persistent Gas-Plume Ring Mound</name>
+      <description>GRADED | Grade: A+ | TID 11: Multibeam echo-sounder | A circular 140 m carbonate-like ring emits a vertical mid-water acoustic flare peaking 110 m above the rim alongside elevated backscatter.</description>
+      <Point><coordinates>-87.6409,28.5128,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>BEN-GOM-003 Stepped Paleo-Shoreline Terrace Arc</name>
+      <description>GRADED | Grade: B+ | TID 11: Multibeam echo-sounder | A flat-topped submerged bench mirrors Holocene shelf gradients, backed by coarse-grain backscatter contrast and repeat-pass scour stability.</description>
+      <Point><coordinates>-86.8821,29.1844,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>BEN-GOM-004 Unexplained Mid-Water Acoustic Knot</name>
+      <description>WATCHLIST | Grade: Ungraded | TID 11: Multibeam echo-sounder | Isolated compact water-column echo hovers 62 m above featureless seabed with no matching bathymetry mound or magnetic reading. Watchlist note: Single-family strange echo: preserved on Watchlist pending second survey pass.</description>
+      <Point><coordinates>-87.1055,28.329,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>BEN-GOM-005 Solitary High-Backscatter Patch</name>
+      <description>WATCHLIST | Grade: Ungraded | TID 11: Multibeam echo-sounder | A sharp 75 m patch shows +7.1 dB acoustic reflectivity with zero elevation relief and no magnetic anomaly. Watchlist note: Could be exposed hardground, buried debris, or brine-pool crust—needs coring or mag pass.</description>
+      <Point><coordinates>-88.5401,28.9522,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>BEN-GOM-010 Charted Platform Debris Mound</name>
+      <description>CATALOG_DEDUP | Grade: Ungraded | TID 11: Multibeam echo-sounder | Matches published wreck/debris coordinates inside federal hydrographic archive.</description>
+      <Point><coordinates>-88.4105,28.7002,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>BEN-GOM-011 Abyssal Mud Apron (Null)</name>
+      <description>HONEST_NULL | Grade: Ungraded | TID 11: Multibeam echo-sounder | Flat hemipelagic seabed with uniform backscatter, quiet water column, and background magnetics.</description>
+      <Point><coordinates>-86.95,28.25,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>BEN-GOM-006 Along-Track Central Ridge</name>
+      <description>KILLED | Grade: Ungraded | TID 11: Multibeam echo-sounder | Narrow linear spike runs directly along vessel heading at exact nadir beam geometry.</description>
+      <Point><coordinates>-88.0122,28.6041,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>BEN-GOM-007 Cross-Track Bow Curvature</name>
+      <description>KILLED | Grade: Ungraded | TID 11: Multibeam echo-sounder | Symmetric upward curl across outer swath beams consistent with stale XBT sound-velocity profile.</description>
+      <Point><coordinates>-87.392,28.441,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>BEN-GOM-008 Survey-Line Overlap Step</name>
+      <description>KILLED | Grade: Ungraded | TID 11: Multibeam echo-sounder | Abrupt straight vertical cliff follows exact boundary between two adjacent swath passes.</description>
+      <Point><coordinates>-87.2114,28.8819,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>BEN-GOM-009 Satellite-Gravity Predicted Bump</name>
+      <description>KILLED | Grade: Ungraded | TID 40: Indirect / predicted (masked) | Smooth mound visible only in gravity-predicted bathymetry grid without direct echo-soundings.</description>
+      <Point><coordinates>-86.52,28.1805,0</coordinates></Point>
+    </Placemark>
+  </Document>
+</kml>

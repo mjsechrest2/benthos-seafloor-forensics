@@ -1,0 +1,9 @@
+{
+  "program": "Benthos",
+  "version": "v1.0",
+  "portal_url": "https://mjsechrest2.github.io/benthos-seafloor-forensics/",
+  "earth_ocean_unmapped_pct": 71.3,
+  "earth_ocean_mapped_pct": 28.7,
+  "mapped_as_of": "April 2026 (Seabed 2030 / IHO)",
+  "phase": "Phase 1 Vertical Slice + Phase 2 Red-Team Calibration"
+}
