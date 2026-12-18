@@ -280,24 +280,27 @@
     <div class="notice" style="margin-bottom:12px;color:#bae6fd;background:rgba(34,211,238,0.08);border-color:rgba(34,211,238,0.3);">
       <strong>Batches 001–003 Real-World Finds (34 Verified):</strong> 18 strange &amp; newly documented anomalies plus 16 verified controls, routing benchmarks &amp; tectonic targets across 15 ocean regions. Unpublished coordinates are honestly left blank. Unpublished coordinates are honestly left blank.
     </div>
-    <div class="cards" style="margin-bottom:14px;">
-      <article class="card" style="padding:10px;">
-        <img src="https://oceanexplorer.noaa.gov/wp-content/uploads/2021/08/ex2105-map-hires.jpg" alt="NOAA Blake Plateau Multibeam Bathymetry Map" style="width:100%;height:190px;object-fit:cover;border-radius:9px;" loading="lazy">
-        <div class="meta-line" style="margin-top:4px;"><strong>NOAA EX2105/EX2106</strong> · Blake Plateau multibeam swathes</div>
-      </article>
-      <article class="card" style="padding:10px;">
-        <img src="assets/kolumbo_bathymetry.png" alt="Kolumbo Submarine Volcano Swath Bathymetry" style="width:100%;height:190px;object-fit:cover;border-radius:9px;" loading="lazy">
-        <div class="meta-line" style="margin-top:4px;"><strong>Kolumbo Volcano</strong> · Swath bathymetry caldera relief</div>
-      </article>
-      <article class="card" style="padding:10px;">
-        <img src="assets/chapopote_asphalt.png" alt="Chapopote Knoll Asphalt Flows" style="width:100%;height:190px;object-fit:cover;border-radius:9px;" loading="lazy">
-        <div class="meta-line" style="margin-top:4px;"><strong>Chapopote Knoll</strong> · Heavy-oil asphalt lava-like flows</div>
-      </article>
-      <article class="card" style="padding:10px;">
-        <img src="https://oceanservice.noaa.gov/facts/vents2.jpg" alt="NOAA Hydrothermal Vent Chimney" style="width:100%;height:190px;object-fit:cover;border-radius:9px;" loading="lazy">
-        <div class="meta-line" style="margin-top:4px;"><strong>NOAA Vent Reference</strong> · Active black smoker chimney</div>
-      </article>
-    </div>
+    <section class="card" id="benthos3dPanel" style="margin-bottom:16px;padding:14px;">
+      <div class="card-head" style="margin-bottom:4px;">
+        <div>
+          <h3 class="card-title" id="m3dTitle">Live 3D Seafloor Model — Loading…</h3>
+          <div class="meta-line" id="m3dMeta">Real elevation mesh decoded from public ETOPO1 / Terrarium bathymetry tiles · Drag or swipe to rotate</div>
+        </div>
+        <span class="badge b-graded" id="m3dRelief">Δm —</span>
+      </div>
+      <div class="pills" id="m3dQuickPicks" style="margin:4px 0 8px;"></div>
+      <canvas id="m3dCanvas" width="760" height="320" style="width:100%;height:300px;display:block;border-radius:10px;background:#040c14;border:1px solid rgba(56,189,248,0.22);touch-action:none;cursor:grab;"></canvas>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;font-size:0.76rem;color:var(--muted);">
+        <label style="flex-direction:row;align-items:center;gap:8px;">Vertical Exaggeration
+          <input type="range" id="m3dExag" min="1" max="10" step="0.5" value="4" style="width:110px;">
+          <span id="m3dExagVal" style="font-family:var(--mono);color:var(--cyan);">4.0×</span>
+        </label>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button type="button" id="m3dOrbitBtn" class="active">Auto-Orbit</button>
+          <span id="m3dStatus" style="font-family:var(--mono);color:var(--muted);">Ready</span>
+        </div>
+      </div>
+    </section>
     <h3 style="margin:10px 0 8px;font-size:0.95rem;color:var(--amber);">Strange &amp; Newly Documented Watchlist Hits</h3>
     <div class="cards" id="fieldHighlights"></div>
     <h3 style="margin:18px 0 8px;font-size:0.95rem;color:var(--cyan);">Verified Controls, Routing Benchmarks &amp; Tectonic Targets</h3>
@@ -352,11 +355,11 @@ function renderFieldLedger() {
         </div>
         ${r.route_target ? `<span class="badge b-route">→ ${esc(r.route_target)}</span>` : r.status ? `<span class="badge b-watchlist">${esc(r.status.replace(/_/g," "))}</span>` : `<span class="badge b-null">control</span>`}
       </div>
-      ${r.image_url ? `<img src="${esc(r.image_url)}" alt="${esc(r.image_alt || r.name)}" style="width:100%;height:160px;object-fit:cover;border-radius:9px;border:1px solid rgba(56,189,248,0.16);" loading="lazy">` : ""}
+      
       <p class="summary">${esc(r.notes)}</p>
       <div class="meta-line" style="display:flex;flex-wrap:wrap;gap:12px;">
         <a href="${esc(r.url)}" target="_blank" rel="noopener" style="color:var(--cyan);">Source publication ↗</a>
-        ${r.lat !== null && r.lon !== null ? `<a href="https://earth.google.com/web/@${r.lat},${r.lon},0a,15000d,35y,0h,0t,0r" target="_blank" rel="noopener" style="color:var(--emerald);">Open 3D Seafloor ↗</a>` : ""}
+        ${r.lat !== null && r.lon !== null ? `<button type="button" onclick="loadSeafloorModel(${r.lat},${r.lon},'${esc(r.name).replace(/'/g,"")}',${r.depth_m || 0})" style="padding:3px 9px;font-size:0.72rem;border-color:rgba(52,211,153,0.45);color:#34d399;">3D Model</button><a href="https://earth.google.com/web/@${r.lat},${r.lon},0a,15000d,35y,0h,0t,0r" target="_blank" rel="noopener" style="color:var(--emerald);">Earth ↗</a>` : ""}
       </div>
     </article>`;
   document.getElementById("fieldHighlights").innerHTML = (FIELD_LEDGER.highlights_strange_and_novel || []).map(mk).join("");
@@ -729,6 +732,198 @@ document.getElementById("logForm").onsubmit = e => {
 
 render();
 renderFieldLedger();
+
+// ---- Live Real-Data 3D Seafloor Model (ETOPO1_Bed / Terrarium RGB PNG tiles) ----
+let _m3dGrid = null;
+let _m3dYaw = 0.62, _m3dPitch = 0.56, _m3dOrbit = true, _m3dDrag = false, _m3dLast = null;
+let _m3dMin = 0, _m3dMax = 0, _m3dLabel = "";
+const M3D_PRESETS = [
+  ["Kolumbo Volcano", 36.5167, 25.4917, 504],
+  ["South Chamorro", 13.7818, 146.0038, 2915],
+  ["Chapopote Knoll", 21.89922, -93.43622, 2910],
+  ["Stn 246 (553m Plume)", 19.93359, 115.33211, 1267],
+  ["Rainbow Vent", 36.2333, -34.9, 2300],
+  ["Pavlopetri", 36.5161, 22.9881, 3],
+];
+
+function latLonToTile(lat, lon, z) {
+  const n = Math.pow(2, z);
+  const tx = (lon + 180) / 360 * n;
+  const rad = lat * Math.PI / 180;
+  const ty = (1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2 * n;
+  return { x: Math.floor(tx), y: Math.floor(ty), fx: tx - Math.floor(tx), fy: ty - Math.floor(ty) };
+}
+
+async function loadSeafloorModel(lat, lon, name, depthHint) {
+  const titleEl = document.getElementById("m3dTitle");
+  const statusEl = document.getElementById("m3dStatus");
+  const reliefEl = document.getElementById("m3dRelief");
+  const panel = document.getElementById("benthos3dPanel");
+  if (!titleEl || !statusEl) return;
+  _m3dLabel = name;
+  titleEl.textContent = `3D Seafloor Model — ${name}`;
+  statusEl.textContent = "Fetching real bathymetry…";
+  panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+  const z = 7;
+  const t = latLonToTile(lat, lon, z);
+  const url = `https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${z}/${t.x}/${t.y}.png`;
+  const img = new Image();
+  img.crossOrigin = "anonymous";
+  img.onload = () => {
+    const off = document.createElement("canvas");
+    off.width = img.width; off.height = img.height;
+    const octx = off.getContext("2d");
+    octx.drawImage(img, 0, 0);
+    const px = octx.getImageData(0, 0, img.width, img.height).data;
+    const N = 30, half = 36;
+    const cx = Math.min(img.width - half - 1, Math.max(half, Math.round(t.fx * img.width)));
+    const cy = Math.min(img.height - half - 1, Math.max(half, Math.round(t.fy * img.height)));
+    const grid = [];
+    let mn = Infinity, mx = -Infinity;
+    for (let j = 0; j < N; j++) {
+      const row = [];
+      for (let i = 0; i < N; i++) {
+        const sx = Math.round(cx - half + (i / (N - 1)) * half * 2);
+        const sy = Math.round(cy - half + (j / (N - 1)) * half * 2);
+        const k = (sy * img.width + sx) * 4;
+        const elev = (px[k] * 256 + px[k + 1] + px[k + 2] / 256) - 32768;
+        row.push(elev);
+        if (elev < mn) mn = elev;
+        if (elev > mx) mx = elev;
+      }
+      grid.push(row);
+    }
+    _m3dGrid = grid; _m3dMin = mn; _m3dMax = mx;
+    const rel = Math.round(mx - mn);
+    reliefEl.textContent = `Δ${rel} m`;
+    statusEl.textContent = `${Math.round(mn)} m to ${Math.round(mx)} m · ${lat.toFixed(3)}, ${lon.toFixed(3)}`;
+    drawSeafloor3D();
+  };
+  img.onerror = () => {
+    statusEl.textContent = "Tile unavailable (CORS/offline)";
+  };
+  img.src = url;
+}
+
+function drawSeafloor3D() {
+  const cv = document.getElementById("m3dCanvas");
+  if (!cv || !_m3dGrid) return;
+  const ctx = cv.getContext("2d");
+  const W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H);
+  const bg = ctx.createRadialGradient(W * 0.5, H * 0.4, 20, W * 0.5, H * 0.5, W * 0.7);
+  bg.addColorStop(0, "#0a1d2e"); bg.addColorStop(1, "#030910");
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+  const N = _m3dGrid.length;
+  const exag = Number(document.getElementById("m3dExag")?.value || 4);
+  const span = Math.max(_m3dMax - _m3dMin, 1);
+  const cosY = Math.cos(_m3dYaw), sinY = Math.sin(_m3dYaw);
+  const cosP = Math.cos(_m3dPitch), sinP = Math.sin(_m3dPitch);
+
+  const proj = (i, j, elev) => {
+    const nx = (i / (N - 1) - 0.5) * 2.2;
+    const nz = (j / (N - 1) - 0.5) * 2.2;
+    const ny = ((elev - _m3dMin) / span - 0.5) * 0.19 * exag;
+    const rx = nx * cosY - nz * sinY;
+    const rz = nx * sinY + nz * cosY;
+    const ry = ny * cosP - rz * sinP;
+    const dz = ny * sinP + rz * cosP + 4.0;
+    const sc = 560 / dz;
+    return [W * 0.5 + rx * sc, H * 0.54 - ry * sc, dz];
+  };
+
+  // Painter's depth-sorted quads
+  const quads = [];
+  for (let j = 0; j < N - 1; j++) {
+    for (let i = 0; i < N - 1; i++) {
+      const e0 = _m3dGrid[j][i], e1 = _m3dGrid[j][i + 1], e2 = _m3dGrid[j + 1][i + 1], e3 = _m3dGrid[j + 1][i];
+      const p0 = proj(i, j, e0), p1 = proj(i + 1, j, e1), p2 = proj(i + 1, j + 1, e2), p3 = proj(i, j + 1, e3);
+      const avgZ = (p0[2] + p1[2] + p2[2] + p3[2]) * 0.25;
+      const t = ((e0 + e1 + e2 + e3) * 0.25 - _m3dMin) / span;
+      quads.push({ p0, p1, p2, p3, avgZ, t });
+    }
+  }
+  quads.sort((a, b) => b.avgZ - a.avgZ);
+
+  for (const q of quads) {
+    const t = Math.max(0, Math.min(1, q.t));
+    const r = Math.round(6 + t * 44);
+    const g = Math.round(28 + t * 185);
+    const b = Math.round(58 + t * 165);
+    ctx.fillStyle = `rgb(${r},${g},${b})`;
+    ctx.strokeStyle = `rgba(125,211,252,${0.12 + t * 0.22})`;
+    ctx.lineWidth = 0.6;
+    ctx.beginPath();
+    ctx.moveTo(q.p0[0], q.p0[1]);
+    ctx.lineTo(q.p1[0], q.p1[1]);
+    ctx.lineTo(q.p2[0], q.p2[1]);
+    ctx.lineTo(q.p3[0], q.p3[1]);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+  }
+
+  // Glowing amber target pin at exact center (find coordinates)
+  const mid = Math.floor(N / 2);
+  const cElev = _m3dGrid[mid][mid];
+  const basePt = proj(mid, mid, cElev);
+  const topPt = proj(mid, mid, cElev + span * 0.55);
+  ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(basePt[0], basePt[1]); ctx.lineTo(topPt[0], topPt[1]); ctx.stroke();
+  ctx.fillStyle = "#fde68a";
+  ctx.beginPath(); ctx.arc(topPt[0], topPt[1], 5, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.arc(topPt[0], topPt[1], 9, 0, Math.PI * 2); ctx.stroke();
+}
+
+(function initSeafloor3D() {
+  const qp = document.getElementById("m3dQuickPicks");
+  if (qp) {
+    qp.innerHTML = M3D_PRESETS.map(([lbl, la, lo, d], idx) =>
+      `<button type="button" data-pidx="${idx}" style="font-size:0.72rem;padding:4px 10px;">${lbl}</button>`
+    ).join("");
+    qp.querySelectorAll("button").forEach(btn => {
+      btn.onclick = () => {
+        const [lbl, la, lo, d] = M3D_PRESETS[Number(btn.dataset.pidx)];
+        loadSeafloorModel(la, lo, lbl, d);
+      };
+    });
+  }
+  const ex = document.getElementById("m3dExag");
+  const exVal = document.getElementById("m3dExagVal");
+  if (ex) ex.oninput = () => { if (exVal) exVal.textContent = Number(ex.value).toFixed(1) + "×"; drawSeafloor3D(); };
+  const ob = document.getElementById("m3dOrbitBtn");
+  if (ob) ob.onclick = () => { _m3dOrbit = !_m3dOrbit; ob.classList.toggle("active", _m3dOrbit); };
+
+  const cv = document.getElementById("m3dCanvas");
+  if (cv) {
+    const start = (x, y) => { _m3dDrag = true; _m3dOrbit = false; if (ob) ob.classList.remove("active"); _m3dLast = [x, y]; };
+    const move = (x, y) => {
+      if (!_m3dDrag || !_m3dLast) return;
+      _m3dYaw += (x - _m3dLast[0]) * 0.01;
+      _m3dPitch = Math.max(0.22, Math.min(1.25, _m3dPitch + (y - _m3dLast[1]) * 0.008));
+      _m3dLast = [x, y]; drawSeafloor3D();
+    };
+    const end = () => { _m3dDrag = false; _m3dLast = null; };
+    cv.addEventListener("mousedown", e => start(e.clientX, e.clientY));
+    window.addEventListener("mousemove", e => move(e.clientX, e.clientY));
+    window.addEventListener("mouseup", end);
+    cv.addEventListener("touchstart", e => { if (e.touches[0]) start(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+    cv.addEventListener("touchmove", e => { if (e.touches[0]) move(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+    cv.addEventListener("touchend", end);
+  }
+  if (typeof requestAnimationFrame === "function") {
+    function tick() {
+      if (_m3dOrbit && _m3dGrid) { _m3dYaw += 0.004; drawSeafloor3D(); }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  loadSeafloorModel(36.5167, 25.4917, "Kolumbo Volcano", 504);
+})();
+
 </script>
 </body>
 </html>
