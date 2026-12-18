@@ -112,6 +112,18 @@ def main() -> None:
         if re.search(rf"\b{re.escape(term)}\b", visible):
             fail(f"Forbidden internal UI term found in docs/index.html: '{term}'")
 
+
+    # Verify every inline <script> block passes node --check (catches JS parse errors!)
+    import subprocess, tempfile
+    scripts = re.findall(r"<script(?![^>]*src=)[^>]*>(.*?)</script>", html, flags=re.S | re.I)
+    for idx, sc in enumerate(scripts):
+        with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as tf:
+            tf.write(sc)
+            tname = tf.name
+        chk = subprocess.run(["node", "--check", tname], capture_output=True, text=True)
+        Path(tname).unlink(missing_ok=True)
+        if chk.returncode != 0:
+            fail(f"Inline <script> #{idx} failed node --check: {chk.stderr.strip()}")
     # Verify calibration report exists and has zero false-positive grades
     cal = json.loads((DATA / "calibration_report.json").read_text(encoding="utf-8"))
     if cal["version"] != version:

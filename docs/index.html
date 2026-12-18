@@ -649,8 +649,7 @@ document.getElementById("expGeoJSON").onclick = () => {
 };
 document.getElementById("expKML").onclick = () => {
   const rows = filteredAndSorted();
-  const pms = rows.map(r => `  <Placemark><name>${xmlEsc(r.id + " " + r.title)}</name><description>${xmlEsc(r.status + " | " + (r.grade || "Ungraded") + " | " + r.mystery_summary)}</description><Point><coordinates>${r.lon},${r.lat},0</coordinates></Point></Placemark>`).join("
-");
+  const pms = rows.map(r => `  <Placemark><name>${xmlEsc(r.id + " " + r.title)}</name><description>${xmlEsc(r.status + " | " + (r.grade || "Ungraded") + " | " + r.mystery_summary)}</description><Point><coordinates>${r.lon},${r.lat},0</coordinates></Point></Placemark>`).join("\n");
   download("benthos_v1_export.kml", `<?xml version="1.0" encoding="UTF-8"?>
 <kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Benthos v3.0</name>
 ${pms}
@@ -662,8 +661,7 @@ document.getElementById("expCSV").onclick = () => {
   filteredAndSorted().forEach(r => {
     lines.push(cols.map(c => `"${String(r[c] ?? "").replace(/"/g, '""')}"`).join(","));
   });
-  download("benthos_v1_export.csv", lines.join("
-"), "text/csv");
+  download("benthos_v1_export.csv", lines.join("\n"), "text/csv");
 };
 
 document.getElementById("searchInput").oninput = render;
