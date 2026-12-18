@@ -173,6 +173,16 @@
   .map-dot { cursor: pointer; transition: r 0.15s; }
   .map-dot:hover { stroke: #ffffff; stroke-width: 2; }
 
+
+  #oceanMap {
+    width: 100%; height: 380px; border-radius: 10px;
+    border: 1px solid rgba(56,189,248,0.22); background: #061826;
+    z-index: 1;
+  }
+  .leaflet-popup-content-wrapper { background: #0b1622; color: #e6f1fa; border: 1px solid rgba(34,211,238,0.35); border-radius: 10px; }
+  .leaflet-popup-tip { background: #0b1622; }
+  @media (max-width: 600px) { #oceanMap { height: 290px; } }
+
 </style>
 <meta property="og:title" content="Benthos v3.0 — Seafloor Anomaly Forensics">
 <meta property="og:description" content="Hunting anomalies across the 71.3% of Earth's ocean floor lacking modern high-resolution coverage. Hard GEBCO TID masks, Strange Watchlist, GeoJSON/KML/CSV exports.">
@@ -183,6 +193,8 @@
 <meta name="twitter:description" content="Multi-physics seafloor anomaly pipeline with hard GEBCO TID masks, Red-Team kills, and Pelagos/Chthonos routing.">
 <meta property="og:image" content="https://mjsechrest2.github.io/benthos-seafloor-forensics/assets/benthos_v3_intro_hero.png">
 <meta name="twitter:image" content="https://mjsechrest2.github.io/benthos-seafloor-forensics/assets/benthos_v3_intro_hero.png">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -215,13 +227,13 @@
     <div class="map-head">
       <h2>Global Multi-Sector Map — <select id="sectorSelect" style="padding:3px 8px;font-size:0.78rem;"><option value="all">All 4 Sectors (23 Tiles)</option></select></h2>
       <div class="legend">
-        <span><i style="background:#34d399"></i>Graded</span>
-        <span><i style="background:#f59e0b"></i>Watchlist</span>
-        <span><i style="background:#fb7185"></i>Red-Team Kill</span>
-        <span><i style="background:#8ea6bd"></i>Null / Dedup</span>
+        <span><i style="background:#f59e0b"></i>Real Strange/Novel</span>
+        <span><i style="background:#22d3ee"></i>Real Control/Route</span>
+        <span><i style="background:#34d399"></i>Cal. Graded</span>
+        <span><i style="background:#fb7185"></i>Cal. Kill</span>
       </div>
     </div>
-    <svg id="corridorMap" viewBox="0 0 760 220" role="img" aria-label="Northern Gulf of Mexico audited tiles"></svg>
+    <div id="oceanMap" role="region" aria-label="Interactive global ocean-floor bathymetry map"></div>
   </section>
 
   <div class="toolbar">
@@ -485,51 +497,73 @@ function filteredAndSorted() {
 }
 
 
-function renderMap(recs) {
-  const svg = document.getElementById("corridorMap");
-  const secObj = (activeSector !== "all" && MANIFEST.sectors) ? MANIFEST.sectors.find(s => s.id === activeSector) : null;
-  const b = secObj ? secObj.bbox : {west: -135, east: 40, south: 20, north: 65};
-  recs = activeSector === "all" ? recs : recs.filter(r => r.sector_id === activeSector);
-  const W = 760, H = 220, pad = 28;
-  const xOf = lon => pad + ((lon - b.west) / (b.east - b.west)) * (W - pad * 2);
-  const yOf = lat => H - pad - ((lat - b.south) / (b.north - b.south)) * (H - pad * 2);
-  const colorOf = s => s === "graded" ? "#34d399" : s === "watchlist" ? "#f59e0b" : s === "killed" ? "#fb7185" : "#8ea6bd";
-
-  let grid = "";
-  for (let i = 0; i <= 4; i++) {
-    const gx = pad + (i / 4) * (W - pad * 2);
-    const gy = pad + (i / 4) * (H - pad * 2);
-    const lonLbl = (b.west + (i / 4) * (b.east - b.west)).toFixed(2);
-    const latLbl = (b.north - (i / 4) * (b.north - b.south)).toFixed(2);
-    grid += `<line x1="${gx}" y1="${pad}" x2="${gx}" y2="${H-pad}" stroke="rgba(56,189,248,0.09)"/>`;
-    grid += `<line x1="${pad}" y1="${gy}" x2="${W-pad}" y2="${gy}" stroke="rgba(56,189,248,0.09)"/>`;
-    grid += `<text x="${gx}" y="${H-8}" fill="#6e88a3" font-size="9" font-family="monospace" text-anchor="middle">${lonLbl}°</text>`;
-    grid += `<text x="${pad-4}" y="${gy+3}" fill="#6e88a3" font-size="9" font-family="monospace" text-anchor="end">${latLbl}°</text>`;
-  }
-
-  const dots = recs.map(r => {
-    const cx = xOf(Math.max(b.west, Math.min(b.east, r.lon)));
-    const cy = yOf(Math.max(b.south, Math.min(b.north, r.lat)));
-    const c = colorOf(r.status);
-    const rad = r.status === "graded" ? 7 : r.status === "watchlist" ? 6.5 : 5;
-    return `<g class="map-dot" data-id="${esc(r.id)}">
-      <title>${esc(r.id)} — ${esc(r.title)} (${esc(STATUS_LABELS[r.status] || r.status)}${r.grade ? " · " + r.grade : ""})</title>
-      <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rad+4}" fill="${c}" fill-opacity="0.18"/>
-      <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rad}" fill="${c}" stroke="#050b12" stroke-width="1.5"/>
-    </g>`;
-  }).join("");
-
-  svg.innerHTML = grid + dots;
-  svg.querySelectorAll(".map-dot").forEach(el => {
-    el.onclick = () => {
-      const inp = document.getElementById("searchInput");
-      inp.value = inp.value === el.dataset.id ? "" : el.dataset.id;
-      activeFilter = "all";
-      render();
-    };
-  });
+let _benthosMap = null;
+let _markerLayer = null;
+function ensureMap() {
+  if (_benthosMap || typeof L === "undefined") return;
+  _benthosMap = L.map("oceanMap", { worldCopyJump: true, scrollWheelZoom: false }).setView([24, -15], 2);
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}", {
+    attribution: "Bathymetry © Esri, GEBCO, NOAA, National Geographic",
+    maxZoom: 13
+  }).addTo(_benthosMap);
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Reference/MapServer/tile/{z}/{y}/{x}", {
+    maxZoom: 13, opacity: 0.72
+  }).addTo(_benthosMap);
+  _markerLayer = L.layerGroup().addTo(_benthosMap);
 }
+function renderMap(recs) {
+  ensureMap();
+  if (!_benthosMap || !_markerLayer) return;
+  _markerLayer.clearLayers();
 
+  // Plot all real-world finds with published coordinates
+  const realAll = [...(FIELD_LEDGER.highlights_strange_and_novel || []).map(r => ({...r, _kind:"novel"})),
+                   ...(FIELD_LEDGER.key_controls_and_benchmarks || []).map(r => ({...r, _kind:"control"}))];
+  realAll.forEach(r => {
+    if (r.lat === null || r.lon === null || r.lat === undefined || r.lon === undefined) return;
+    if (activeSector !== "all" && r.sector_id !== activeSector && !r.sector_id.startsWith(activeSector.split("-")[0])) return;
+    const col = r._kind === "novel" ? "#f59e0b" : "#22d3ee";
+    const m = L.circleMarker([r.lat, r.lon], {
+      radius: r._kind === "novel" ? 8 : 6.5,
+      color: "#050b12", weight: 1.8, fillColor: col, fillOpacity: 0.94
+    });
+    const earthUrl = `https://earth.google.com/web/@${r.lat},${r.lon},0a,15000d,35y,0h,0t,0r`;
+    m.bindPopup(`<div style="min-width:200px;font-size:12px;line-height:1.4;">
+      <strong style="color:${col};">${esc(r.name)}</strong><br>
+      <span style="color:#8ea6bd;font-family:monospace;">${esc(r.id)} · ${r.lat.toFixed(4)}, ${r.lon.toFixed(4)}${r.depth_m ? ` · ${r.depth_m} m` : ""}</span>
+      <p style="margin:6px 0;">${esc(r.notes)}</p>
+      <a href="${esc(r.url)}" target="_blank" rel="noopener" style="color:#22d3ee;">Source ↗</a> ·
+      <a href="${earthUrl}" target="_blank" rel="noopener" style="color:#34d399;">3D Seafloor ↗</a>
+    </div>`);
+    m.addTo(_markerLayer);
+  });
+
+  // Also plot calibration sector tiles
+  const calShown = activeSector === "all" ? recs : recs.filter(r => r.sector_id === activeSector);
+  calShown.forEach(r => {
+    const col = r.status === "graded" ? "#34d399" : r.status === "watchlist" ? "#f59e0b" : r.status === "killed" ? "#fb7185" : "#8ea6bd";
+    const m = L.circleMarker([r.lat, r.lon], {
+      radius: 5, color: "#050b12", weight: 1.2, fillColor: col, fillOpacity: 0.8
+    });
+    m.bindPopup(`<div style="min-width:190px;font-size:12px;">
+      <strong>${esc(r.title)}</strong><br>
+      <span style="color:#8ea6bd;font-family:monospace;">${esc(r.id)} · ${esc(STATUS_LABELS[r.status] || r.status)}${r.grade ? " · " + esc(r.grade) : ""}</span><br>
+      <p style="margin:5px 0;">${esc(r.mystery_summary)}</p>
+    </div>`);
+    m.on("click", () => {
+      document.getElementById("searchInput").value = r.id;
+      activeFilter = "all";
+    });
+    m.addTo(_markerLayer);
+  });
+
+  // Smooth zoom to selected sector
+  const secObj = (activeSector !== "all" && MANIFEST.sectors) ? MANIFEST.sectors.find(s => s.id === activeSector) : null;
+  if (secObj && secObj.bbox) {
+    const b = secObj.bbox;
+    _benthosMap.fitBounds([[b.south, b.west], [b.north, b.east]], { padding: [24, 24] });
+  }
+}
 function render() {
   const recs = allRecords();
   renderKPIs(recs);
