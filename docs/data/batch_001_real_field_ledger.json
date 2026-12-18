@@ -1,0 +1,338 @@
+{
+  "program": "Benthos",
+  "version": "v3.0",
+  "batch_id": "001\u2013002",
+  "mode": "LIVE_MULTI_AGENT_GLOBAL_RESEARCH",
+  "completed_date": "2026-12-18",
+  "sectors_covered": [
+    "BGB-S07",
+    "BLK-S04",
+    "CAS-S02",
+    "GOM-S01",
+    "MAR-CTL",
+    "MAR-S05",
+    "MED-S06",
+    "REY-S03",
+    "SCS-EXT",
+    "SOU-S08",
+    "SSA-EXT",
+    "SWIR-EXT",
+    "TOK-EXT"
+  ],
+  "note": "Real, peer-reviewed and NOAA/USGS source-cited seafloor features, newly documented hydrothermal fields, unexplained depressions/plumes, and routing/null controls. Unpublished coordinates or channels are honestly kept null.",
+  "counts": {
+    "total_logged": 29,
+    "novel_or_strange_watchlist": 13,
+    "catalog_or_positive_controls": 15,
+    "honest_null_controls": 1,
+    "chthonos_routing_benchmarks": 1
+  },
+  "highlights_strange_and_novel": [
+    {
+      "id": "BEN-MED-R001",
+      "sector_id": "MED-S06",
+      "name": "Vani Graben Hydrothermal Field ('Giant Lego-like Blocks')",
+      "lat": 36.7781,
+      "lon": 24.3486,
+      "depth_m": 186,
+      "status": "novel",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12660848/",
+      "notes": "Newly documented Nov 2025 (Sci. Reports); ~100 \u00b0C venting, Eh < -230, H2 up to 3,549 nmol/L."
+    },
+    {
+      "id": "BEN-MED-R002",
+      "sector_id": "MED-S06",
+      "name": "Paleochori\u2013Thiorychia ('Celestial Chimney')",
+      "lat": 36.7004,
+      "lon": 24.5942,
+      "depth_m": 206,
+      "status": "novel",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12660848/",
+      "notes": "Newly documented Nov 2025 at tip of >4.5 km terraced ridge; 56 \u00b0C fluids."
+    },
+    {
+      "id": "BEN-MED-R003",
+      "sector_id": "MED-S06",
+      "name": "Aghia Kiriaki Vent Field",
+      "lat": 36.6471,
+      "lon": 24.4909,
+      "depth_m": 105,
+      "status": "novel",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12660848/",
+      "notes": "Newly documented Nov 2025 along active faults; 72 \u00b0C shimmering fluids."
+    },
+    {
+      "id": "BEN-SCS-R001",
+      "sector_id": "SCS-EXT",
+      "name": "Station 246 Plume J (No Bottom Mound)",
+      "lat": 19.93359,
+      "lon": 115.33211,
+      "depth_m": 1267,
+      "status": "strange_watchlist",
+      "url": "https://pubs.aip.org/aip/pof/article/37/10/103347/3368812/New-discovery-of-submarine-active-cold-seep-and",
+      "notes": "553 m tall water-column flare off flat seabed with no obvious mound (NW tilt)."
+    },
+    {
+      "id": "BEN-SCS-R002",
+      "sector_id": "SCS-EXT",
+      "name": "Station 238 Plume A (No Bottom Mound)",
+      "lat": 19.93233,
+      "lon": 115.33269,
+      "depth_m": 1266,
+      "status": "strange_watchlist",
+      "url": "https://pubs.aip.org/aip/pof/article/37/10/103347/3368812/New-discovery-of-submarine-active-cold-seep-and",
+      "notes": "438 m tall, 93 m wide moundless flare (NW tilt)."
+    },
+    {
+      "id": "BEN-BGB-R001",
+      "sector_id": "BGB-S07",
+      "name": "EX2107 Dive 08 'Sinkhole'",
+      "lat": null,
+      "lon": null,
+      "depth_m": null,
+      "status": "strange_watchlist",
+      "url": "https://oceanexplorer.noaa.gov/multimedia/okeanos-explorations-ex2107-gallery-media-dive08-sinkhole/",
+      "notes": "60 m deep lone depression on eastern Blake Plateau of unexplained origin; contained a modern soccer ball."
+    },
+    {
+      "id": "BEN-BGB-R002",
+      "sector_id": "BGB-S07",
+      "name": "Blake Ridge South Cold Seep",
+      "lat": null,
+      "lon": null,
+      "depth_m": 2166,
+      "status": "novel_watchlist",
+      "url": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2023.1198226/full",
+      "notes": "Redox anomalies near 320 m plumes + 45 possible beaked-whale feeding gouges."
+    },
+    {
+      "id": "BEN-REY-R001",
+      "sector_id": "REY-S03",
+      "name": "Squid Pond (Hydrothermal Flank Basin)",
+      "lat": 57.525,
+      "lon": -32.22,
+      "depth_m": 1900,
+      "status": "watchlist",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.16.774553v1.full.pdf",
+      "notes": "6x14 km pond with crustal hydrothermal circulation (bioRxiv Dec 17, 2026)."
+    },
+    {
+      "id": "BEN-BLK-R001",
+      "sector_id": "BLK-S04",
+      "name": "Cape Plaka Deep Gas Flare (138.1)",
+      "lat": 44.54808,
+      "lon": 34.50233,
+      "depth_m": 1300,
+      "status": "watchlist",
+      "url": "https://www.researchgate.net/publication/385084424_Shallow_Gas_Seeps_Offshore_Crimea_Black_Sea_Mapping_Bubble_Flow_Quantification_and_Geochemical_Study",
+      "notes": "Part of >200 hydroacoustic flare anomalies across 7.1 km\u00b2."
+    },
+    {
+      "id": "BEN-SSA-R001",
+      "sector_id": "SSA-EXT",
+      "name": "Quest Caldera \u2014 'Koko' Chimney",
+      "lat": null,
+      "lon": null,
+      "depth_m": null,
+      "status": "novel",
+      "url": "https://pearl.plymouth.ac.uk/cgi/viewcontent.cgi?article=3474&context=bms-research",
+      "notes": "Marine Geology 503 (Nov/Dec 2026): active ~90 cm chimney emitting clear shimmering fluids at 113 \u00b0C in western pit crater."
+    },
+    {
+      "id": "BEN-TOK-R001",
+      "sector_id": "TOK-EXT",
+      "name": "Volcano F (0403-091) Eruption Site",
+      "lat": -18.33,
+      "lon": -174.37,
+      "depth_m": null,
+      "status": "novel_watchlist",
+      "url": "https://eprints.whiterose.ac.uk/id/eprint/247500/1/Hopkins_et_al_2026.pdf",
+      "notes": "Tonga-Kermadec / Tofua Arc (Oct 2026): Sentinel-2 captured concentric submarine eruption rings at -18.307, -174.395."
+    },
+    {
+      "id": "BEN-SWIR-R001",
+      "sector_id": "SWIR-EXT",
+      "name": "Longqi ('Dragon's Breath') Vent Field",
+      "lat": -37.78333,
+      "lon": 49.65,
+      "depth_m": null,
+      "status": "watchlist",
+      "url": "https://www.mindat.org/loc-405061.html",
+      "notes": "Southwest Indian Ridge (May 2026): active S-zone spouts DFF3, DFF5, DFF20 hosting Cu/Zn-Fe polymetallic sulfide chimneys."
+    },
+    {
+      "id": "BEN-SWIR-R002",
+      "sector_id": "SWIR-EXT",
+      "name": "Qiaoyue Seamount (SWIR 52.1\u00b0E)",
+      "lat": null,
+      "lon": 52.1,
+      "depth_m": null,
+      "status": "watchlist",
+      "url": "https://www.researchgate.net/figure/Bathymetric-map-of-the-Southwest-Indian-Ridge-between-the-Indomed-transform-fault-TF_fig1_357582702",
+      "notes": "Ultramafic-hosted hydrothermal system on ultraslow-spreading Southwest Indian Ridge."
+    }
+  ],
+  "key_controls_and_benchmarks": [
+    {
+      "id": "BEN-MED-C001",
+      "sector_id": "MED-S06",
+      "name": "Kolumbo Submarine Volcano",
+      "lat": 36.5167,
+      "lon": 25.4917,
+      "depth_m": 504,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12460173/",
+      "notes": "18-32 cm crater-floor subsidence during Jan-Feb 2025 seismic crisis (Nature Sept 2025)."
+    },
+    {
+      "id": "BEN-MED-C002",
+      "sector_id": "MED-S06",
+      "name": "Pavlopetri Submerged Prehistoric Town",
+      "lat": 36.5161,
+      "lon": 22.9881,
+      "depth_m": 3,
+      "route_target": "Chthonos",
+      "url": "https://www.tandfonline.com/doi/full/10.1080/10572414.2026.2685632",
+      "notes": "~50,000 m\u00b2 Bronze Age street grid; Chthonos routing benchmark."
+    },
+    {
+      "id": "BEN-MAR-C001",
+      "sector_id": "MAR-S05",
+      "name": "South Chamorro Seamount (ODP 1200)",
+      "lat": 13.7818,
+      "lon": 146.0038,
+      "depth_m": 2915,
+      "url": "https://www.iodp.tamu.edu/publications/195_IR/chap_01/c1_2.htm",
+      "notes": "Active pH 12.2-12.5 serpentinite mud volcano."
+    },
+    {
+      "id": "BEN-MAR-C002",
+      "sector_id": "MAR-S05",
+      "name": "Yinazao (Blue Moon) Seamount",
+      "lat": 15.7095,
+      "lon": 147.1767,
+      "depth_m": 3666,
+      "url": "https://academic.oup.com/femsec/article/99/2/fiad003/6985003",
+      "notes": "Forearc serpentinite mud volcano, pH 11.2."
+    },
+    {
+      "id": "BEN-BGB-C001",
+      "sector_id": "BGB-S07",
+      "name": "Richardson Reef Complex",
+      "lat": 31.899,
+      "lon": -77.353,
+      "depth_m": 830,
+      "url": "https://www.vliz.be/imisdocs/publications/63/410363.pdf",
+      "notes": "Part of Blake Plateau 83,908-peak Million Mounds coral province."
+    },
+    {
+      "id": "BEN-GOM-C001",
+      "sector_id": "GOM-S01-EXT",
+      "name": "Chapopote Knoll Asphalt Volcano",
+      "lat": 21.89922,
+      "lon": -93.43622,
+      "depth_m": 2910,
+      "url": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2025.1534328/full",
+      "notes": "Viscous heavy-oil slow volcano."
+    },
+    {
+      "id": "BEN-CAS-C001",
+      "sector_id": "CAS-S02",
+      "name": "Quinault Canyon Seep",
+      "lat": 47.057,
+      "lon": -125.028,
+      "depth_m": 1010,
+      "url": "https://repository.library.noaa.gov/view/noaa/50395/noaa_50395_DS1.pdf",
+      "notes": "Positive seep control."
+    },
+    {
+      "id": "BEN-CAS-N001",
+      "sector_id": "CAS-S02",
+      "name": "Slope Base PN1A (Non-Seep Control)",
+      "lat": 44.515,
+      "lon": -125.39,
+      "depth_m": 2900,
+      "url": "https://repository.library.noaa.gov/view/noaa/50395/noaa_50395_DS1.pdf",
+      "notes": "Verified honest-null control."
+    },
+    {
+      "id": "BEN-BLK-C002",
+      "sector_id": "BLK-S04",
+      "name": "Martyan Deep Gas Flare (135.1)",
+      "lat": 44.4091,
+      "lon": 34.40742,
+      "depth_m": 1119,
+      "url": "https://www.researchgate.net/publication/385084424_Shallow_Gas_Seeps_Offshore_Crimea_Black_Sea_Mapping_Bubble_Flow_Quantification_and_Geochemical_Study",
+      "notes": "Deep anoxic methane flare."
+    },
+    {
+      "id": "BEN-BLK-C003",
+      "sector_id": "BLK-S04",
+      "name": "Megaseep (MegaS)",
+      "lat": 44.7758,
+      "lon": 34.6823,
+      "depth_m": 40,
+      "url": "https://www.researchgate.net/publication/385084424_Shallow_Gas_Seeps_Offshore_Crimea_Black_Sea_Mapping_Bubble_Flow_Quantification_and_Geochemical_Study",
+      "notes": "Shallow vigorous seep control."
+    },
+    {
+      "id": "BEN-MAR-C003",
+      "sector_id": "MAR-S05",
+      "name": "NW Rota-1 (Brimstone Pit)",
+      "lat": 14.601,
+      "lon": 144.775,
+      "depth_m": 517,
+      "url": "https://www.pmel.noaa.gov/eoi/marianas/NWRota-2010-CruiseReport.pdf",
+      "notes": "Active eruptive submarine arc vent."
+    },
+    {
+      "id": "BEN-MAR-C004",
+      "sector_id": "MAR-S05",
+      "name": "East Diamante Volcano",
+      "lat": 15.93,
+      "lon": 145.67,
+      "depth_m": 457,
+      "url": "https://www.researchgate.net/publication/366498517_Species_assemblage_networks_identify_regional_connectivity_pathways_among_hydrothermal_vents_in_the_Northwest_Pacific",
+      "notes": "Active arc hydrothermal locality."
+    },
+    {
+      "id": "BEN-MED-C003",
+      "sector_id": "MED-S06",
+      "name": "Kythera Seamount",
+      "lat": 36.035,
+      "lon": 22.84,
+      "depth_m": 116,
+      "url": "https://hnhs.gr/wp-content/uploads/2024/04/Undersea-Features.pdf",
+      "notes": "22 km elongated Hellenic Trench margin mount."
+    },
+    {
+      "id": "BEN-SOU-C001",
+      "sector_id": "SOU-S08",
+      "name": "Phoenix Ridge (Segments P1-P3)",
+      "lat": -59.16,
+      "lon": -65.75,
+      "depth_m": null,
+      "url": "https://pubs.geoscienceworld.org/gsa/geology/article/28/7/607/191923/Autopsy-on-a-dead-spreading-center-The-Phoenix",
+      "notes": "Extinct spreading center with anomalous hooked NW morphology; Drake Passage lacks modern 2022-2026 ROV vents."
+    },
+    {
+      "id": "BEN-SOU-C002",
+      "sector_id": "SOU-S08",
+      "name": "Aug 2025 M7.6 Drake Passage Rupture (us6000rgf4)",
+      "lat": null,
+      "lon": null,
+      "depth_m": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000rgf4/executive",
+      "notes": "~110 km strike-slip rupture \u2014 prime repeat-pass bathymetric diff target."
+    },
+    {
+      "id": "BEN-MAR-C005",
+      "sector_id": "MAR-CTL",
+      "name": "Rainbow Vent Field",
+      "lat": 36.2333,
+      "lon": -34.9,
+      "depth_m": 2300,
+      "url": "https://oceanrep.geomar.de/64196/13/1-s2.0-S0016703726002917-main-1.pdf",
+      "notes": "Mid-Atlantic Ridge high-precision hydrothermal control benchmark (OceanRep / GEOMAR May 2026)."
+    }
+  ]
+}

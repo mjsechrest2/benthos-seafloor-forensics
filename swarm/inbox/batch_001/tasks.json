@@ -1,0 +1,199 @@
+{
+  "program": "Benthos",
+  "version": "v3.0",
+  "batch_id": "001",
+  "created_utc": "2026-12-18T17:45:27Z",
+  "agent_count": 10,
+  "tasks": [
+    {
+      "batch_id": "001",
+      "lane_id": "LANE-01",
+      "role": "scout",
+      "sector_id": "GOM-S01",
+      "region": "Northern Gulf of Mexico (NF2305 EM712)",
+      "bbox": {
+        "west": -88.96,
+        "east": -86.13,
+        "south": 28.06,
+        "north": 29.4
+      },
+      "output_shard": "swarm/inbox/batch_001/LANE-01.json",
+      "rules": [
+        "Write ONLY to your assigned output_shard (zero cross-lane writes).",
+        "Tag every observation with exact GEBCO tid_code (only 10-17 enter discovery).",
+        "NEVER discard single-family strange echoes \u2014 include strange_notes for Watchlist retention.",
+        "If a sector has zero anomalies, emit {\"observations\": [], \"honest_null\": true}."
+      ]
+    },
+    {
+      "batch_id": "001",
+      "lane_id": "LANE-02",
+      "role": "scout",
+      "sector_id": "CAS-S02",
+      "region": "Cascadia Margin (Seep & Slope)",
+      "bbox": {
+        "west": -125.6,
+        "east": -124.2,
+        "south": 44.1,
+        "north": 46.3
+      },
+      "output_shard": "swarm/inbox/batch_001/LANE-02.json",
+      "rules": [
+        "Write ONLY to your assigned output_shard (zero cross-lane writes).",
+        "Tag every observation with exact GEBCO tid_code (only 10-17 enter discovery).",
+        "NEVER discard single-family strange echoes \u2014 include strange_notes for Watchlist retention.",
+        "If a sector has zero anomalies, emit {\"observations\": [], \"honest_null\": true}."
+      ]
+    },
+    {
+      "batch_id": "001",
+      "lane_id": "LANE-03",
+      "role": "scout",
+      "sector_id": "REY-S03",
+      "region": "Reykjanes Ridge (Mid-Atlantic Axis)",
+      "bbox": {
+        "west": -31.8,
+        "east": -27.1,
+        "south": 58.4,
+        "north": 61.2
+      },
+      "output_shard": "swarm/inbox/batch_001/LANE-03.json",
+      "rules": [
+        "Write ONLY to your assigned output_shard (zero cross-lane writes).",
+        "Tag every observation with exact GEBCO tid_code (only 10-17 enter discovery).",
+        "NEVER discard single-family strange echoes \u2014 include strange_notes for Watchlist retention.",
+        "If a sector has zero anomalies, emit {\"observations\": [], \"honest_null\": true}."
+      ]
+    },
+    {
+      "batch_id": "001",
+      "lane_id": "LANE-04",
+      "role": "scout",
+      "sector_id": "BLK-S04",
+      "region": "Western Black Sea (Anoxic Shelf Edge)",
+      "bbox": {
+        "west": 28.4,
+        "east": 30.9,
+        "south": 42.1,
+        "north": 43.6
+      },
+      "output_shard": "swarm/inbox/batch_001/LANE-04.json",
+      "rules": [
+        "Write ONLY to your assigned output_shard (zero cross-lane writes).",
+        "Tag every observation with exact GEBCO tid_code (only 10-17 enter discovery).",
+        "NEVER discard single-family strange echoes \u2014 include strange_notes for Watchlist retention.",
+        "If a sector has zero anomalies, emit {\"observations\": [], \"honest_null\": true}."
+      ]
+    },
+    {
+      "batch_id": "001",
+      "lane_id": "LANE-05",
+      "role": "scout",
+      "sector_id": "MAR-S05",
+      "region": "Mariana Forearc & Trench Margin",
+      "bbox": {
+        "west": 144.2,
+        "east": 147.8,
+        "south": 12.1,
+        "north": 16.4
+      },
+      "output_shard": "swarm/inbox/batch_001/LANE-05.json",
+      "rules": [
+        "Write ONLY to your assigned output_shard (zero cross-lane writes).",
+        "Tag every observation with exact GEBCO tid_code (only 10-17 enter discovery).",
+        "NEVER discard single-family strange echoes \u2014 include strange_notes for Watchlist retention.",
+        "If a sector has zero anomalies, emit {\"observations\": [], \"honest_null\": true}."
+      ]
+    },
+    {
+      "batch_id": "001",
+      "lane_id": "LANE-06",
+      "role": "scout",
+      "sector_id": "MED-S06",
+      "region": "Eastern Mediterranean / Aegean Shelf",
+      "bbox": {
+        "west": 22.8,
+        "east": 27.6,
+        "south": 34.4,
+        "north": 37.8
+      },
+      "output_shard": "swarm/inbox/batch_001/LANE-06.json",
+      "rules": [
+        "Write ONLY to your assigned output_shard (zero cross-lane writes).",
+        "Tag every observation with exact GEBCO tid_code (only 10-17 enter discovery).",
+        "NEVER discard single-family strange echoes \u2014 include strange_notes for Watchlist retention.",
+        "If a sector has zero anomalies, emit {\"observations\": [], \"honest_null\": true}."
+      ]
+    },
+    {
+      "batch_id": "001",
+      "lane_id": "LANE-07",
+      "role": "scout",
+      "sector_id": "BGB-S07",
+      "region": "Blake Plateau & Sargasso Escarpment",
+      "bbox": {
+        "west": -79.4,
+        "east": -75.6,
+        "south": 28.8,
+        "north": 32.5
+      },
+      "output_shard": "swarm/inbox/batch_001/LANE-07.json",
+      "rules": [
+        "Write ONLY to your assigned output_shard (zero cross-lane writes).",
+        "Tag every observation with exact GEBCO tid_code (only 10-17 enter discovery).",
+        "NEVER discard single-family strange echoes \u2014 include strange_notes for Watchlist retention.",
+        "If a sector has zero anomalies, emit {\"observations\": [], \"honest_null\": true}."
+      ]
+    },
+    {
+      "batch_id": "001",
+      "lane_id": "LANE-08",
+      "role": "scout",
+      "sector_id": "SOU-S08",
+      "region": "Southern Ocean / Drake Passage Edge",
+      "bbox": {
+        "west": -67.5,
+        "east": -58.2,
+        "south": -59.8,
+        "north": -55.4
+      },
+      "output_shard": "swarm/inbox/batch_001/LANE-08.json",
+      "rules": [
+        "Write ONLY to your assigned output_shard (zero cross-lane writes).",
+        "Tag every observation with exact GEBCO tid_code (only 10-17 enter discovery).",
+        "NEVER discard single-family strange echoes \u2014 include strange_notes for Watchlist retention.",
+        "If a sector has zero anomalies, emit {\"observations\": [], \"honest_null\": true}."
+      ]
+    },
+    {
+      "batch_id": "001",
+      "lane_id": "LANE-09",
+      "role": "red_team",
+      "sector_id": "AUDIT-ALL",
+      "region": "Cross-Lane Artifact & Provenance Critic",
+      "bbox": null,
+      "output_shard": "swarm/inbox/batch_001/LANE-09.json",
+      "rules": [
+        "Write ONLY to your assigned output_shard (zero cross-lane writes).",
+        "Tag every observation with exact GEBCO tid_code (only 10-17 enter discovery).",
+        "NEVER discard single-family strange echoes \u2014 include strange_notes for Watchlist retention.",
+        "If a sector has zero anomalies, emit {\"observations\": [], \"honest_null\": true}."
+      ]
+    },
+    {
+      "batch_id": "001",
+      "lane_id": "LANE-10",
+      "role": "archivist_router",
+      "sector_id": "MERGE-ALL",
+      "region": "Deduplication, Portal Sync & Pelagos/Chthonos Handoff",
+      "bbox": null,
+      "output_shard": "swarm/inbox/batch_001/LANE-10.json",
+      "rules": [
+        "Write ONLY to your assigned output_shard (zero cross-lane writes).",
+        "Tag every observation with exact GEBCO tid_code (only 10-17 enter discovery).",
+        "NEVER discard single-family strange echoes \u2014 include strange_notes for Watchlist retention.",
+        "If a sector has zero anomalies, emit {\"observations\": [], \"honest_null\": true}."
+      ]
+    }
+  ]
+}

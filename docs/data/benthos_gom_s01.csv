@@ -1,12 +1,24 @@
 id,tile_id,sector_id,title,status,grade,tid_code,provenance_direct,lat,lon,depth_m,evidence_count,evidence_families,route_target,strange_flag,kill_reason,record_hash
-BEN-GOM-001,EA2K-R6609-C04479,GOM-S01,Rectangular Scour Mound + Dipole,graded,A+,11,True,28.7412,-88.2154,1428.0,4,acoustic_backscatter;gravity_magnetic_residual;multibeam_bathymetry;repeat_pass_diff,Pelagos,True,,d3980678dca5
-BEN-GOM-002,EA2K-R6596-C04517,GOM-S01,Persistent Gas-Plume Ring Mound,graded,A+,11,True,28.5128,-87.6409,1895.0,4,acoustic_backscatter;gravity_magnetic_residual;multibeam_bathymetry;water_column_flare,,True,,8ad7648599a8
-BEN-GOM-003,EA2K-R6633-C04524,GOM-S01,Stepped Paleo-Shoreline Terrace Arc,graded,B+,11,True,29.1844,-86.8821,94.0,3,acoustic_backscatter;multibeam_bathymetry;repeat_pass_diff,Chthonos,True,,5d70c2fc0d1d
-BEN-GOM-004,EA2K-R6586-C04551,GOM-S01,Unexplained Mid-Water Acoustic Knot,watchlist,,11,True,28.329,-87.1055,2240.0,1,water_column_flare,,True,,a90d055129ab
-BEN-GOM-005,EA2K-R6620-C04454,GOM-S01,Solitary High-Backscatter Patch,watchlist,,11,True,28.9522,-88.5401,612.0,1,acoustic_backscatter,,True,,b8afc4fb1e4a
-BEN-GOM-010,EA2K-R6606-C04471,GOM-S01,Charted Platform Debris Mound,catalog_dedup,,11,True,28.7002,-88.4105,1360.0,2,gravity_magnetic_residual;multibeam_bathymetry,,False,Deduplicated against known catalog feature: NOAA AWOIS Charted Debris #412,c256a5dc8d0e
-BEN-GOM-011,EA2K-R6581-C04562,GOM-S01,Abyssal Mud Apron (Null),honest_null,,11,True,28.25,-86.95,2315.0,0,,,False,,7bf7230de9ea
-BEN-GOM-006,EA2K-R6601-C04495,GOM-S01,Along-Track Central Ridge,killed,,11,True,28.6041,-88.0122,1580.0,1,multibeam_bathymetry,,False,Nadir stripe artifact (along-track ridge ratio 3.90 > 2.50),ce8c5bf0bb10
-BEN-GOM-007,EA2K-R6592-C04532,GOM-S01,Cross-Track Bow Curvature,killed,,11,True,28.441,-87.392,2010.0,1,multibeam_bathymetry,,False,Sound-velocity refraction bow (cross-track R² 0.91 > 0.78),8358428a4df3
-BEN-GOM-008,EA2K-R6616-C04522,GOM-S01,Survey-Line Overlap Step,killed,,11,True,28.8819,-87.2114,1120.0,1,multibeam_bathymetry,,False,Swath seam discontinuity (2.70 m overlap step > 1.80 m),1d144d82eacb
-BEN-GOM-009,EA2K-R6577-C04586,GOM-S01,Satellite-Gravity Predicted Bump,killed,,40,False,28.1805,-86.52,2490.0,0,,,False,Hard provenance mask excluded indirect/unknown cell (TID 40: Indirect / predicted (masked)),b9d728cc2fbf
+BEN-CAS-009,EA2K-R7520-C02158,CAS-S02,Hydrate Chimney & Bubble Curtain,graded,A+,11,True,45.12,-125.04,1210.0,4,acoustic_backscatter;multibeam_bathymetry;repeat_pass_diff;water_column_flare,,False,,7c23857d3b68
+BEN-GOM-001,EA2K-R6609-C04479,GOM-S01,Rectangular Scour Mound + Dipole,graded,A+,11,True,28.7412,-88.2154,1428.0,4,acoustic_backscatter;gravity_magnetic_residual;multibeam_bathymetry;repeat_pass_diff,Pelagos,True,,cde3285355e3
+BEN-GOM-002,EA2K-R6596-C04517,GOM-S01,Persistent Gas-Plume Ring Mound,graded,A+,11,True,28.5128,-87.6409,1895.0,4,acoustic_backscatter;gravity_magnetic_residual;multibeam_bathymetry;water_column_flare,,True,,f174728a8e6d
+BEN-REY-014,EA2K-R8329-C04235,REY-S03,Axial Hydrothermal Vent Cluster,graded,A+,11,True,59.65,-29.4,1320.0,4,acoustic_backscatter;gravity_magnetic_residual;multibeam_bathymetry;water_column_flare,,False,,dc0c85002412
+BEN-BLK-020,EA2K-R7407-C08529,BLK-S04,Anoxic Hull-Scale Relief + Dipole,graded,A,11,True,43.09,29.85,410.0,3,acoustic_backscatter;gravity_magnetic_residual;multibeam_bathymetry,Pelagos,True,,c8fbf69886bb
+BEN-CAS-010,EA2K-R7549-C02147,CAS-S02,Ferrous Slope Debris Trail,graded,A-,11,True,45.64,-124.81,740.0,3,acoustic_backscatter;gravity_magnetic_residual;multibeam_bathymetry,Pelagos,True,,532abc8e9b92
+BEN-BLK-019,EA2K-R7388-C08551,BLK-S04,Submerged Wave-Cut Berm & Channel,graded,B+,11,True,42.74,29.18,118.0,3,acoustic_backscatter;multibeam_bathymetry;repeat_pass_diff,Chthonos,True,,f47a36b9ab78
+BEN-GOM-003,EA2K-R6633-C04524,GOM-S01,Stepped Paleo-Shoreline Terrace Arc,graded,B+,11,True,29.1844,-86.8821,94.0,3,acoustic_backscatter;multibeam_bathymetry;repeat_pass_diff,Chthonos,True,,4b4b3b38145d
+BEN-BLK-021,EA2K-R7370-C08579,BLK-S04,Ringed Micro-Depression,watchlist,,11,True,42.42,28.81,86.0,1,multibeam_bathymetry,,True,,981cfb8af94e
+BEN-CAS-011,EA2K-R7492-C02166,CAS-S02,Solitary Pulse-Flare Column,watchlist,,11,True,44.62,-125.31,1690.0,1,water_column_flare,,True,,73807072183d
+BEN-GOM-004,EA2K-R6586-C04551,GOM-S01,Unexplained Mid-Water Acoustic Knot,watchlist,,11,True,28.329,-87.1055,2240.0,1,water_column_flare,,True,,245dbfbbbc84
+BEN-REY-015,EA2K-R8370-C04164,REY-S03,Isolated Basalt Reflector Patch,watchlist,,11,True,60.38,-28.62,1610.0,1,acoustic_backscatter,,True,,4c8799960e1a
+BEN-GOM-007,EA2K-R6606-C04471,GOM-S01,Charted Platform Debris Mound,catalog_dedup,,11,True,28.7002,-88.4105,1360.0,2,gravity_magnetic_residual;multibeam_bathymetry,,False,Deduplicated against known catalog feature: NOAA AWOIS Charted Debris #412,ca6a47488706
+BEN-BLK-023,EA2K-R7396-C08583,BLK-S04,Black Sea Basin Floor (Null),honest_null,,11,True,42.88,30.44,540.0,0,,,False,,661d5f866dea
+BEN-CAS-013,EA2K-R7568-C02122,CAS-S02,Cascadia Slope Apron (Null),honest_null,,11,True,45.98,-125.12,1540.0,0,,,False,,374ebaea336e
+BEN-GOM-008,EA2K-R6581-C04562,GOM-S01,Abyssal Mud Apron (Null),honest_null,,11,True,28.25,-86.95,2315.0,0,,,False,,7969b415eba8
+BEN-REY-018,EA2K-R8301-C04311,REY-S03,Sedimented Flank Basin (Null),honest_null,,11,True,59.15,-28.95,1710.0,0,,,False,,b97d1cad772c
+BEN-BLK-022,EA2K-R7422-C08508,BLK-S04,Mixed Pre-Generated Grid Patch,killed,,70,False,43.35,30.22,620.0,0,,,False,Hard provenance mask excluded indirect/unknown cell (TID 70: Unknown / pre-generated (masked)),e0be23b4b6b6
+BEN-CAS-012,EA2K-R7509-C02185,CAS-S02,Cascadia Outer-Beam Smile,killed,,11,True,44.91,-124.55,515.0,1,multibeam_bathymetry,,False,Sound-velocity refraction bow (cross-track R² 0.91 > 0.78),58c4245569fd
+BEN-GOM-005,EA2K-R6601-C04495,GOM-S01,Along-Track Central Ridge,killed,,11,True,28.6041,-88.0122,1580.0,1,multibeam_bathymetry,,False,Nadir stripe artifact (along-track ridge ratio 3.90 > 2.50),6296c907ab55
+BEN-GOM-006,EA2K-R6577-C04586,GOM-S01,Satellite-Gravity Predicted Bump,killed,,40,False,28.1805,-86.52,2490.0,0,,,False,Hard provenance mask excluded indirect/unknown cell (TID 40: Indirect / predicted (masked)),411d8602d163
+BEN-REY-016,EA2K-R8288-C04294,REY-S03,Ridge Overlap Seam Step,killed,,11,True,58.92,-30.55,1880.0,1,multibeam_bathymetry,,False,Swath seam discontinuity (2.70 m overlap step > 1.80 m),e851544a63b2
+BEN-REY-017,EA2K-R8399-C04119,REY-S03,Gravity-Guided Ridge Interpolation,killed,,44,False,60.91,-27.78,1490.0,0,,,False,Hard provenance mask excluded indirect/unknown cell (TID 44: Indirect / predicted (masked)),b745eb4fea90

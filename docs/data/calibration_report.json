@@ -1,6 +1,6 @@
 {
   "program": "Benthos",
-  "version": "v1.0",
+  "version": "v3.0",
   "seed": 20261218,
   "total_cases": 120,
   "positive_controls": {

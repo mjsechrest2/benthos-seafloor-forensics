@@ -6,7 +6,7 @@ import unittest
 from benthos_engine import (
     TileObservation,
     build_manifest,
-    build_phase1_calibration_observations,
+    build_v2_multisector_observations,
     evaluate_observation,
     export_csv,
     export_geojson,
@@ -78,7 +78,7 @@ class TestBenthosV1(unittest.TestCase):
         self.assertEqual(r_shore.route_target, "Chthonos")
 
     def test_manifest_metrics_and_exports_reconcile(self):
-        manifest = build_manifest(build_phase1_calibration_observations())
+        manifest = build_manifest(build_v2_multisector_observations())
         m = manifest["metrics"]
         self.assertEqual(
             m["total_tiles_audited"],

@@ -1,8 +1,8 @@
-# Benthos v1.0
+# Benthos v3.0
 
 **Live Portal:** https://mjsechrest2.github.io/benthos-seafloor-forensics/
 
-Benthos **v1.0** is a seafloor mapping and multi-physics anomaly-forensics pipeline built to hunt the **71.3%** of Earth's ocean floor still lacking modern high-resolution coverage (**28.7%** mapped as of April 2026 per Seabed 2030 / IHO) while staying immediately readable on X and mobile.
+Benthos **v3.0** is a seafloor mapping and multi-physics anomaly-forensics pipeline built to hunt the **71.3%** of Earth's ocean floor still lacking modern high-resolution coverage (**28.7%** mapped as of April 2026 per Seabed 2030 / IHO) while staying immediately readable on X and mobile.
 
 ## Core Design
 

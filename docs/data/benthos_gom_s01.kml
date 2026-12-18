@@ -1,61 +1,121 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <kml xmlns="http://www.opengis.net/kml/2.2">
   <Document>
-    <name>Benthos v1.0 — GOM-S01</name>
+    <name>Benthos v3.0 — Global Multi-Sector</name>
+    <Placemark>
+      <name>BEN-CAS-009 Hydrate Chimney &amp; Bubble Curtain</name>
+      <description>CAS-S02 | GRADED | A+ | Steep carbonate mound topped by persistent stacked methane-hydrate flares and +6.2 dB backscatter halo.</description>
+      <Point><coordinates>-125.04,45.12,0</coordinates></Point>
+    </Placemark>
     <Placemark>
       <name>BEN-GOM-001 Rectangular Scour Mound + Dipole</name>
-      <description>GRADED | Grade: A+ | TID 11: Multibeam echo-sounder | A crisp 90 m rectangular relief rises 6.4 m above a flat mud apron, aligned with a sharp ferrous magnetic dipole and high-reflectivity backscatter rim.</description>
+      <description>GOM-S01 | GRADED | A+ | A crisp 90 m rectangular relief rises 6.4 m above a flat mud apron, aligned with a sharp ferrous magnetic dipole and high-reflectivity backscatter rim.</description>
       <Point><coordinates>-88.2154,28.7412,0</coordinates></Point>
     </Placemark>
     <Placemark>
       <name>BEN-GOM-002 Persistent Gas-Plume Ring Mound</name>
-      <description>GRADED | Grade: A+ | TID 11: Multibeam echo-sounder | A circular 140 m carbonate-like ring emits a vertical mid-water acoustic flare peaking 110 m above the rim alongside elevated backscatter.</description>
+      <description>GOM-S01 | GRADED | A+ | Circular 140 m carbonate-like ring emits a vertical mid-water acoustic flare peaking 110 m above the rim alongside elevated backscatter.</description>
       <Point><coordinates>-87.6409,28.5128,0</coordinates></Point>
     </Placemark>
     <Placemark>
+      <name>BEN-REY-014 Axial Hydrothermal Vent Cluster</name>
+      <description>REY-S03 | GRADED | A+ | Twin basaltic pinnacles emit buoyant hydrothermal plumes paired with strong gravity/magnetic contrast.</description>
+      <Point><coordinates>-29.4,59.65,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>BEN-BLK-020 Anoxic Hull-Scale Relief + Dipole</name>
+      <description>BLK-S04 | GRADED | A | Elongated 58 m high-contrast target resting upright with minimal siltation and crisp ferrous anomaly.</description>
+      <Point><coordinates>29.85,43.09,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>BEN-CAS-010 Ferrous Slope Debris Trail</name>
+      <description>CAS-S02 | GRADED | A- | Compact high-amplitude magnetic dipole aligned with a narrow linear scour trough on upper slope sediments.</description>
+      <Point><coordinates>-124.81,45.64,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>BEN-BLK-019 Submerged Wave-Cut Berm &amp; Channel</name>
+      <description>BLK-S04 | GRADED | B+ | Crisp Holocene-like shoreline terrace arc preserved beneath anoxic silt with matching backscatter ridge.</description>
+      <Point><coordinates>29.18,42.74,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
       <name>BEN-GOM-003 Stepped Paleo-Shoreline Terrace Arc</name>
-      <description>GRADED | Grade: B+ | TID 11: Multibeam echo-sounder | A flat-topped submerged bench mirrors Holocene shelf gradients, backed by coarse-grain backscatter contrast and repeat-pass scour stability.</description>
+      <description>GOM-S01 | GRADED | B+ | Flat-topped submerged bench mirrors Holocene shelf gradients, backed by coarse-grain backscatter contrast and repeat-pass scour stability.</description>
       <Point><coordinates>-86.8821,29.1844,0</coordinates></Point>
     </Placemark>
     <Placemark>
+      <name>BEN-BLK-021 Ringed Micro-Depression</name>
+      <description>BLK-S04 | WATCHLIST | Ungraded | Isolated 35 m circular depression with sharp outer lip; single-family bathymetry cue only. Watchlist note: Single-family strange geometry preserved on Watchlist for backscatter pass.</description>
+      <Point><coordinates>28.81,42.42,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>BEN-CAS-011 Solitary Pulse-Flare Column</name>
+      <description>CAS-S02 | WATCHLIST | Ungraded | Intermittent vertical plume rises 140 m with no permanent bathymetric cone yet mapped. Watchlist note: Single-family transient seep echo preserved for repeat-pass monitoring.</description>
+      <Point><coordinates>-125.31,44.62,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
       <name>BEN-GOM-004 Unexplained Mid-Water Acoustic Knot</name>
-      <description>WATCHLIST | Grade: Ungraded | TID 11: Multibeam echo-sounder | Isolated compact water-column echo hovers 62 m above featureless seabed with no matching bathymetry mound or magnetic reading. Watchlist note: Single-family strange echo: preserved on Watchlist pending second survey pass.</description>
+      <description>GOM-S01 | WATCHLIST | Ungraded | Isolated compact water-column echo hovers 62 m above featureless seabed with no matching bathymetry mound or magnetic reading. Watchlist note: Single-family strange echo preserved on Watchlist pending second survey pass.</description>
       <Point><coordinates>-87.1055,28.329,0</coordinates></Point>
     </Placemark>
     <Placemark>
-      <name>BEN-GOM-005 Solitary High-Backscatter Patch</name>
-      <description>WATCHLIST | Grade: Ungraded | TID 11: Multibeam echo-sounder | A sharp 75 m patch shows +7.1 dB acoustic reflectivity with zero elevation relief and no magnetic anomaly. Watchlist note: Could be exposed hardground, buried debris, or brine-pool crust—needs coring or mag pass.</description>
-      <Point><coordinates>-88.5401,28.9522,0</coordinates></Point>
+      <name>BEN-REY-015 Isolated Basalt Reflector Patch</name>
+      <description>REY-S03 | WATCHLIST | Ungraded | High-impedance specular patch on sedimented flank without relief peak. Watchlist note: Single-family bright patch preserved for magnetic tie-line check.</description>
+      <Point><coordinates>-28.62,60.38,0</coordinates></Point>
     </Placemark>
     <Placemark>
-      <name>BEN-GOM-010 Charted Platform Debris Mound</name>
-      <description>CATALOG_DEDUP | Grade: Ungraded | TID 11: Multibeam echo-sounder | Matches published wreck/debris coordinates inside federal hydrographic archive.</description>
+      <name>BEN-GOM-007 Charted Platform Debris Mound</name>
+      <description>GOM-S01 | CATALOG_DEDUP | Ungraded | Matches published wreck/debris coordinates inside federal hydrographic archive.</description>
       <Point><coordinates>-88.4105,28.7002,0</coordinates></Point>
     </Placemark>
     <Placemark>
-      <name>BEN-GOM-011 Abyssal Mud Apron (Null)</name>
-      <description>HONEST_NULL | Grade: Ungraded | TID 11: Multibeam echo-sounder | Flat hemipelagic seabed with uniform backscatter, quiet water column, and background magnetics.</description>
+      <name>BEN-BLK-023 Black Sea Basin Floor (Null)</name>
+      <description>BLK-S04 | HONEST_NULL | Ungraded | Featureless laminated anoxic mud plain with flat acoustic profile.</description>
+      <Point><coordinates>30.44,42.88,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>BEN-CAS-013 Cascadia Slope Apron (Null)</name>
+      <description>CAS-S02 | HONEST_NULL | Ungraded | Uniform silty slope with background acoustic impedance and quiet mid-water profile.</description>
+      <Point><coordinates>-125.12,45.98,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>BEN-GOM-008 Abyssal Mud Apron (Null)</name>
+      <description>GOM-S01 | HONEST_NULL | Ungraded | Flat hemipelagic seabed with uniform backscatter, quiet water column, and background magnetics.</description>
       <Point><coordinates>-86.95,28.25,0</coordinates></Point>
     </Placemark>
     <Placemark>
-      <name>BEN-GOM-006 Along-Track Central Ridge</name>
-      <description>KILLED | Grade: Ungraded | TID 11: Multibeam echo-sounder | Narrow linear spike runs directly along vessel heading at exact nadir beam geometry.</description>
+      <name>BEN-REY-018 Sedimented Flank Basin (Null)</name>
+      <description>REY-S03 | HONEST_NULL | Ungraded | Quiet inter-ridge pocket with uniform backscatter and no plumes or dipoles.</description>
+      <Point><coordinates>-28.95,59.15,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>BEN-BLK-022 Mixed Pre-Generated Grid Patch</name>
+      <description>BLK-S04 | KILLED | Ungraded | Pre-generated grid value with unknown source lineage; masked from discovery.</description>
+      <Point><coordinates>30.22,43.35,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>BEN-CAS-012 Cascadia Outer-Beam Smile</name>
+      <description>CAS-S02 | KILLED | Ungraded | Symmetric cross-track curvature matches uncalibrated thermocline sound-velocity refraction.</description>
+      <Point><coordinates>-124.55,44.91,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>BEN-GOM-005 Along-Track Central Ridge</name>
+      <description>GOM-S01 | KILLED | Ungraded | Narrow linear spike runs directly along vessel heading at exact nadir beam geometry.</description>
       <Point><coordinates>-88.0122,28.6041,0</coordinates></Point>
     </Placemark>
     <Placemark>
-      <name>BEN-GOM-007 Cross-Track Bow Curvature</name>
-      <description>KILLED | Grade: Ungraded | TID 11: Multibeam echo-sounder | Symmetric upward curl across outer swath beams consistent with stale XBT sound-velocity profile.</description>
-      <Point><coordinates>-87.392,28.441,0</coordinates></Point>
-    </Placemark>
-    <Placemark>
-      <name>BEN-GOM-008 Survey-Line Overlap Step</name>
-      <description>KILLED | Grade: Ungraded | TID 11: Multibeam echo-sounder | Abrupt straight vertical cliff follows exact boundary between two adjacent swath passes.</description>
-      <Point><coordinates>-87.2114,28.8819,0</coordinates></Point>
-    </Placemark>
-    <Placemark>
-      <name>BEN-GOM-009 Satellite-Gravity Predicted Bump</name>
-      <description>KILLED | Grade: Ungraded | TID 40: Indirect / predicted (masked) | Smooth mound visible only in gravity-predicted bathymetry grid without direct echo-soundings.</description>
+      <name>BEN-GOM-006 Satellite-Gravity Predicted Bump</name>
+      <description>GOM-S01 | KILLED | Ungraded | Smooth mound visible only in gravity-predicted bathymetry grid without direct echo-soundings.</description>
       <Point><coordinates>-86.52,28.1805,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>BEN-REY-016 Ridge Overlap Seam Step</name>
+      <description>REY-S03 | KILLED | Ungraded | Straight vertical step aligns identically with adjacent multibeam survey boundary.</description>
+      <Point><coordinates>-30.55,58.92,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>BEN-REY-017 Gravity-Guided Ridge Interpolation</name>
+      <description>REY-S03 | KILLED | Ungraded | Constrained by satellite gravity between sparse tracklines; masked out of discovery.</description>
+      <Point><coordinates>-27.78,60.91,0</coordinates></Point>
     </Placemark>
   </Document>
 </kml>

@@ -1,0 +1,19 @@
+{
+  "program": "Benthos",
+  "version": "v3.0",
+  "max_parallel_agents": 10,
+  "write_isolation": "One shard JSON per lane: swarm/inbox/batch_<BATCH_ID>/<LANE_ID>.json",
+  "merge_dedup_radius_m": 250.0,
+  "lanes": [
+    { "lane_id": "LANE-01", "role": "scout", "sector_id": "GOM-S01", "region": "Northern Gulf of Mexico (NF2305 EM712)", "bbox": { "west": -88.96, "east": -86.13, "south": 28.06, "north": 29.40 } },
+    { "lane_id": "LANE-02", "role": "scout", "sector_id": "CAS-S02", "region": "Cascadia Margin (Seep & Slope)", "bbox": { "west": -125.60, "east": -124.20, "south": 44.10, "north": 46.30 } },
+    { "lane_id": "LANE-03", "role": "scout", "sector_id": "REY-S03", "region": "Reykjanes Ridge (Mid-Atlantic Axis)", "bbox": { "west": -31.80, "east": -27.10, "south": 58.40, "north": 61.20 } },
+    { "lane_id": "LANE-04", "role": "scout", "sector_id": "BLK-S04", "region": "Western Black Sea (Anoxic Shelf Edge)", "bbox": { "west": 28.40, "east": 30.90, "south": 42.10, "north": 43.60 } },
+    { "lane_id": "LANE-05", "role": "scout", "sector_id": "MAR-S05", "region": "Mariana Forearc & Trench Margin", "bbox": { "west": 144.20, "east": 147.80, "south": 12.10, "north": 16.40 } },
+    { "lane_id": "LANE-06", "role": "scout", "sector_id": "MED-S06", "region": "Eastern Mediterranean / Aegean Shelf", "bbox": { "west": 22.80, "east": 27.60, "south": 34.40, "north": 37.80 } },
+    { "lane_id": "LANE-07", "role": "scout", "sector_id": "BGB-S07", "region": "Blake Plateau & Sargasso Escarpment", "bbox": { "west": -79.40, "east": -75.60, "south": 28.80, "north": 32.50 } },
+    { "lane_id": "LANE-08", "role": "scout", "sector_id": "SOU-S08", "region": "Southern Ocean / Drake Passage Edge", "bbox": { "west": -67.50, "east": -58.20, "south": -59.80, "north": -55.40 } },
+    { "lane_id": "LANE-09", "role": "red_team", "sector_id": "AUDIT-ALL", "region": "Cross-Lane Artifact & Provenance Critic", "bbox": null },
+    { "lane_id": "LANE-10", "role": "archivist_router", "sector_id": "MERGE-ALL", "region": "Deduplication, Portal Sync & Pelagos/Chthonos Handoff", "bbox": null }
+  ]
+}

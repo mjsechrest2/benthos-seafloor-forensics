@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use Benthos v3.0 or its provenance-masked manifest data, please cite it as below."
+title: "Benthos v3.0 — Multi-Sector Seafloor Anomaly-Forensics Pipeline"
+version: "v3.0"
+date-released: "2026-12-18"
+url: "https://mjsechrest2.github.io/benthos-seafloor-forensics/"
+repository-code: "https://github.com/mjsechrest2/benthos-seafloor-forensics"
+authors:
+  - family-names: "Sechrest"
+    given-names: "Michael"
+keywords:
+  - seafloor mapping
+  - bathymetry
+  - multibeam sonar
+  - GEBCO TID
+  - anomaly detection
+  - marine forensics

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mjsechrest2.github.io/benthos-seafloor-forensics/schemas/benthos_record_v1.schema.json",
+  "title": "Benthos v3.0 Forensic Record Schema",
+  "type": "object",
+  "required": [
+    "id", "tile_id", "sector_id", "title", "status", "grade",
+    "tid_code", "tid_label", "provenance_direct", "lat", "lon", "depth_m",
+    "evidence_families", "evidence_count", "mystery_summary",
+    "strange_flag", "falsification_checklist", "is_synthetic_calibration",
+    "record_hash"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^BEN-[A-Z0-9-]+$" },
+    "tile_id": { "type": "string" },
+    "sector_id": { "type": "string" },
+    "title": { "type": "string", "minLength": 1 },
+    "status": {
+      "type": "string",
+      "enum": ["graded", "watchlist", "killed", "catalog_dedup", "honest_null"]
+    },
+    "grade": {
+      "type": ["string", "null"],
+      "enum": ["A+", "A", "A-", "B+", "B", "B-", "C", "D", null]
+    },
+    "tid_code": { "type": "integer", "minimum": 0, "maximum": 99 },
+    "provenance_direct": { "type": "boolean" },
+    "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+    "lon": { "type": "number", "minimum": -180, "maximum": 180 },
+    "depth_m": { "type": "number", "minimum": 0 },
+    "evidence_families": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "multibeam_bathymetry",
+          "acoustic_backscatter",
+          "water_column_flare",
+          "gravity_magnetic_residual",
+          "repeat_pass_diff"
+        ]
+      }
+    },
+    "evidence_count": { "type": "integer", "minimum": 0, "maximum": 5 },
+    "route_target": {
+      "type": ["string", "null"],
+      "enum": ["Pelagos", "Chthonos", null]
+    },
+    "strange_flag": { "type": "boolean" },
+    "is_synthetic_calibration": { "type": "boolean" },
+    "record_hash": { "type": "string", "minLength": 12 }
+  }
+}
