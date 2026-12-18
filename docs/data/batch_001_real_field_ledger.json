@@ -241,7 +241,7 @@
       "depth_m": 504,
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12460173/",
       "notes": "18-32 cm crater-floor subsidence during Jan-Feb 2025 seismic crisis (Nature Sept 2025).",
-      "image_url": "https://www.researchgate.net/publication/275946165/figure/fig12/AS:334848297324550@1456845463497/Swath-bathymetry-map-of-the-Kolumbo-submarine-volcano-and-caldera-Alexandri-et-al-2003.png",
+      "image_url": "assets/kolumbo_bathymetry.png",
       "image_alt": "Kolumbo submarine volcano swath bathymetry map"
     },
     {
@@ -296,7 +296,7 @@
       "depth_m": 2910,
       "url": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2025.1534328/full",
       "notes": "Viscous heavy-oil slow volcano.",
-      "image_url": "https://www.researchgate.net/publication/325503511/figure/fig4/AS:632783688982536@1527878796726/Close-up-photos-of-Chapopote-asphalt-flow-features-showing-a-up-domed-asphalt-between.png",
+      "image_url": "assets/chapopote_asphalt.png",
       "image_alt": "Chapopote Knoll seafloor asphalt flows"
     },
     {
