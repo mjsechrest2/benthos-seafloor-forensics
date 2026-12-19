@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Integration test simulating all 10 parallel Benthos v2.0 swarm agents."""
+"""Integration test simulating all 10 parallel Benthos v3.0 swarm agents."""
 
 import json
 import shutil

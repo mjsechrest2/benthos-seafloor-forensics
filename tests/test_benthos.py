@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unit & red-team calibration tests for Benthos v1.0."""
+"""Unit & red-team calibration tests for Benthos v3.0."""
 
 import json
 import unittest

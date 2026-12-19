@@ -206,7 +206,7 @@
       position: relative; aspect-ratio: 3 / 2; background: #040914; overflow: hidden;
     }
     .card-media img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
+      width: 100%; height: 100%; object-fit: contain; background: #050a14; display: block;
       transition: transform 0.3s ease;
     }
     .find-card:hover .card-media img { transform: scale(1.03); }
@@ -384,7 +384,7 @@
     <div class="hero-inner">
       <div class="eyebrow">Seabed 2030 / IHO · Apr 2026 Baseline</div>
       <h1>Mapping anomalies across the unmapped seafloor.</h1>
-      <p>71.3% of Earth's seabed still lacks modern high-resolution multibeam coverage. Browse 747 cataloged hydrothermal &amp; peer-reviewed sites alongside automated GMRT v4.5 low-resolution topographic leads — clearly separated by provenance.</p>
+      <p>71.3% of Earth's seabed still lacks modern high-resolution multibeam coverage. Browse <span id="heroCatalogedInline">747</span> cataloged hydrothermal &amp; peer-reviewed sites alongside automated GMRT v4.5 low-resolution topographic leads — clearly separated by provenance.</p>
       <div class="hero-actions">
         <button class="btn-primary" id="heroExploreBtn">Browse Catalog ↓</button>
         <button class="btn-secondary" id="hero3dBtn">Open 3D Explorer</button>
@@ -490,7 +490,7 @@
     <!-- TAB 4: CALIBRATION & EXPORTS -->
     <section id="tab-lab" class="hidden">
       <div class="panel">
-        <h2>Phase 1 Calibration Suite (GOM-S01) &amp; Exports</h2>
+        <h2>GOM-S01 Synthetic Calibration Suite &amp; Exports</h2>
         <div class="cal-note">
           <strong>Scope note:</strong> The 23-row table below is a <strong>synthetic calibration suite</strong> anchored to NOAA <code>NF2305 EM712</code> bounds in the Gulf of Mexico to unit-test provenance masking (<code>GEBCO TID 10–17</code>), artifact vetoes, and routing. It is separate from the <span id="calCatalogCount">5,087</span>-record global catalog in the Catalog tab.
         </div>
@@ -1023,9 +1023,22 @@
 
         document.getElementById("statTotal").textContent = total.toLocaleString();
         document.getElementById("statCataloged").textContent = cataloged.toLocaleString();
+        const _hci = document.getElementById("heroCatalogedInline"); if (_hci) _hci.textContent = cataloged.toLocaleString();
         document.getElementById("statLeads").textContent = leads.toLocaleString();
         document.getElementById("statRenders").textContent = renders.toLocaleString();
         document.getElementById("pillAll").textContent = `All (${total.toLocaleString()})`;
+        const _cnt = fn => REAL_FINDS.filter(fn).length.toLocaleString();
+        document.querySelectorAll("#galleryPills .pill").forEach(btn => {
+          const f = btn.dataset.filter;
+          if (f === "tier:published") btn.textContent = `Published (${_cnt(r => r.source_tier === "published")})`;
+          else if (f === "tier:irv") btn.textContent = `InterRidge v3.4 (${_cnt(r => r.source_tier === "irv")})`;
+          else if (f === "tier:lead") btn.textContent = `GMRT Leads (${_cnt(r => r.source_tier === "lead")})`;
+          else if (f === "tier:benchmark") btn.textContent = `Benchmarks (${_cnt(r => r.source_tier === "benchmark")})`;
+          else if (f === "cones") btn.textContent = `Seamount Cones (${_cnt(r => /Seamount Cone/i.test(r.name || ""))})`;
+          else if (f === "pits") btn.textContent = `Deep Depressions (${_cnt(r => r.category === "Strange Terrain" || /Deep Depression|pit/i.test((r.name || "") + " " + (r.hook || "")))})`;
+          else if (f === "Deep Gas Plumes") btn.textContent = `Gas Plumes (${_cnt(r => r.category === "Deep Gas Plumes")})`;
+          else if (f === "Ancient Ruins") btn.textContent = `Ancient Ruins (${_cnt(r => r.category === "Ancient Ruins")})`;
+        });
         document.getElementById("calCatalogCount").textContent = total.toLocaleString();
 
         applyGalleryFilter();

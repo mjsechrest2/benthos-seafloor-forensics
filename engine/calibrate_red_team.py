@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Benthos v3.0 — Phase 2 Red-Team Calibration Sweep
+Benthos v3.0 — Red-Team Calibration Sweep
 Runs 120 deterministic synthetic test tiles across positive controls,
 sonar artifacts, indirect TID cells, single-family Watchlist echoes,
 and honest nulls to measure kill rigor, recall, FPR, and Watchlist capture.

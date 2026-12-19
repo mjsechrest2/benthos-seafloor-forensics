@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Benthos v1.0 — Great-Circle Spatial Deduplication & Collision Detector.
+Benthos v3.0 — Great-Circle Spatial Deduplication & Collision Detector.
 Prevents overlapping multibeam survey lines or adjacent equal-area tiles
 from double-counting the same physical seabed anomaly.
 """

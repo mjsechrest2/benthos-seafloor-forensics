@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Benthos v3.0 — Multi-Sector Seafloor Mapping & Anomaly-Forensics Pipeline.
-Expands Phase 1/2 vertical slice across 4 global unmapped-edge ocean sectors
+Multi-sector calibration engine across 4 global unmapped-edge ocean sectors
 with hard GEBCO TID provenance masks, Scout/Red-Team Critic/Archivist swarm,
 Strange Watchlist preservation, spatial deduplication, Pelagos/Chthonos routing,
 and manifest/GeoJSON/KML/CSV exports.
