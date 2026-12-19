@@ -2,23 +2,19 @@
 
 **Live Portal:** https://mjsechrest2.github.io/benthos-seafloor-forensics/
 
-Benthos **v3.0** is a seafloor mapping and multi-physics anomaly-forensics pipeline built to hunt the **71.3%** of Earth's ocean floor still lacking modern high-resolution coverage (**28.7%** mapped as of April 2026 per Seabed 2030 / IHO) while staying immediately readable on X and mobile.
+Benthos **v3.0** is an open seafloor anomaly catalog and forensics pipeline tracking the **71.3%** of Earth's seabed still lacking modern high-resolution multibeam coverage (**28.7%** mapped as of April 2026 per Seabed 2030 / IHO).
 
-## Core Design
+## Live Catalog Breakdown (Batch 029 — Red-Team Audited)
 
-- **Hard Provenance Mask:** Equal-area tile shards accept only direct GEBCO Type Identifier measurements (`TID 10–17`, primary `TID 11` multibeam). Indirect, interpolated, and unknown cells (`TID 40–48`, `70–72`) are masked out of anomaly discovery.
-- **5 Independent Evidence Families:** Multibeam bathymetry residuals, acoustic backscatter, water-column flares, gravity/magnetic residuals, and repeat-pass differences.
-- **Scout → Red-Team Critic → Archivist:** Deterministic artifact vetoes automatically kill nadir stripes, sound-velocity refraction bows, swath seam steps, and catalog duplicates. Honest null tiles are logged cleanly.
-- **Zero Lost Oddities (Strange Watchlist):** Survivors earn **A+ to D** grades *only* when **≥ 2 physically independent evidence families** agree. Unusual or single-family readings are preserved ungraded on the **Strange Watchlist** instead of being discarded.
-- **Cross-Program Routing:** Metallic/hull/magnetic dipole hits route to [Pelagos](https://mjsechrest2.github.io/pelagos-shipwreck-forensics/); submerged shoreline/terrace hits route to [Chthonos](https://mjsechrest2.github.io/chthonos-archaeological-forensics/).
-- **Exports:** Client-side and batch **GeoJSON**, **KML**, and **CSV** exports synced directly to `docs/data/benthos_manifest.json`.
+- **747 Cataloged & Published Sites:** `647` deduplicated **InterRidge v3.4** vent sites (Beaulieu & Szafranski, 2020), `46` curated peer-reviewed anomalies, and `54` benchmark/control targets.
+- **4,340 Automated `GMRT v4.5` Topographic Leads (Unconfirmed):** High-pass Gaussian residual picks (`|residual| ≥ 420 m`, `depth ≥ 25 m`) across `1,052` low-resolution GMRT v4.5 ocean corridors (`968` yielding leads). These are flagged for follow-up — **not** confirmed vents or verified discoveries.
+- **5,077 Self-Hosted 3D Seafloor Renders:** Local `660×440` RGB bathymetry previews in `docs/assets/finds/` matched 1-to-1 to `docs/data/real_finds_portal.json` (zero missing/orphaned images).
+- **Honest Audit Hygiene:** 13 shallow/emergent-land (`depth_m < 25 m`) false positives were purged during the v3.0 red-team audit, and all 503 truncated InterRidge sector IDs were normalized.
 
 ## Verification
 
 ```bash
-PYTHONPATH=engine python3 -m unittest tests/test_benthos.py -v
-PYTHONPATH=engine python3 engine/benthos_engine.py
-PYTHONPATH=engine python3 engine/calibrate_red_team.py
+python3 engine/verify_all_v3.py
 ```
 
-*Note: Phase 1 sector `GOM-S01` (anchored to NOAA `NF2305 EM712`, `28.06°N–29.40°N, 88.96°W–86.13°W`) uses explicitly labeled synthetic calibration targets to validate provenance masking, artifact kills, Watchlist capture, routing, and exports.*
+*Note: The Lab Data tab displays a separate 23-tile synthetic calibration suite (`GOM-S01`, anchored to NOAA `NF2305 EM712` bounds) used to verify provenance masking, artifact vetoes, Watchlist invariants, spatial collision guards (`<250 m`), schema compliance, and Pelagos/Chthonos routing. It is explicitly separated from the 5,087-record global catalog.*
