@@ -322,6 +322,11 @@
     .lb-ev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px 12px; font-size: 12px; color: #cde0ef; }
     .lb-ev-grid span { color: var(--muted); font-family: var(--mono); font-size: 10.5px; display: block; }
     .lb-ev-note { margin: 8px 0 0; font-size: 12px; color: var(--muted); line-height: 1.45; }
+    .lb-ev-bars { margin-top: 9px; display: grid; gap: 5px; }
+    .lb-ev-bar { display: grid; grid-template-columns: 78px 1fr 64px; align-items: center; gap: 8px; font-family: var(--mono); font-size: 10.5px; color: #cde0ef; }
+    .lb-ev-track { height: 7px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
+    .lb-ev-fill { height: 100%; border-radius: 999px; background: var(--cyan); }
+    .lb-ev-fill.hi { background: var(--emerald); }
 
     /* Panels / 3D / Map / Lab */
     .panel {
@@ -1096,10 +1101,23 @@
         if (ev.best_survey_id) cells.push(`<div><span>Survey / Layer</span>${esc(ev.best_survey_id)}${ev.best_survey_year ? " (" + esc(String(ev.best_survey_year)) + ")" : ""}</div>`);
         if (ev.overlapping_survey_count) cells.push(`<div><span>Overlapping Surveys</span>${esc(String(ev.overlapping_survey_count))}</div>`);
         if (ev.best_grid_cell_size_m != null) cells.push(`<div><span>Grid Cell Size</span>~${esc(String(ev.best_grid_cell_size_m))} m</div>`);
+        if (ev.direct_sonar_coverage_pct != null) cells.push(`<div><span>GMRT Swath</span>${esc(String(ev.direct_sonar_coverage_pct))}%</div>`);
+        if (ev.centroid_offset_km != null) cells.push(`<div><span>Centroid Δd</span>${esc(String(ev.centroid_offset_km))} km</div>`);
+        if (ev.iou_50 != null) cells.push(`<div><span>Footprint IoU₅₀</span>${esc(String(ev.iou_50))}</div>`);
         cells.push(`<div><span>Vertical Datum</span>${esc(ev.best_vertical_datum || "UNKNOWN")} (${esc(ev.datum_mode || "ALLOW_HIGHPASS_ONLY")})</div>`);
+        let bars = "";
+        if (ev.gmrt_relief_m != null && ev.high_res_relief_m != null) {
+          const gAbs = Math.abs(Number(ev.gmrt_relief_m));
+          const hAbs = Math.abs(Number(ev.high_res_relief_m));
+          const mx = Math.max(gAbs, hAbs, 1);
+          bars = `<div class="lb-ev-bars">` +
+            `<div class="lb-ev-bar"><span>GMRT hp</span><div class="lb-ev-track"><div class="lb-ev-fill" style="width:${(gAbs/mx*100).toFixed(1)}%"></div></div><span style="text-align:right">${gAbs.toFixed(0)} m</span></div>` +
+            `<div class="lb-ev-bar"><span>High-Res hp</span><div class="lb-ev-track"><div class="lb-ev-fill hi" style="width:${(hAbs/mx*100).toFixed(1)}%"></div></div><span style="text-align:right">${hAbs.toFixed(0)} m</span></div>` +
+            `</div>`;
+        }
         const link = ev.access_url ? ` <a href="${esc(ev.access_url)}" target="_blank" rel="noopener">Dataset ↗</a>` : "";
         box.innerHTML = `<div class="lb-ev-head"><span class="lb-ev-title">Bathymetric Evidence</span><span class="lb-ev-badge ${cls}">${esc(ev.status)}</span></div>` +
-          `<div class="lb-ev-grid">${cells.join("")}</div>` +
+          `<div class="lb-ev-grid">${cells.join("")}</div>` + bars +
           (ev.morphological_note ? `<p class="lb-ev-note">${esc(ev.morphological_note)}${link}</p>` : "");
       };
       if (MULTIRES_EV) paint(MULTIRES_EV);

@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0.0",
+  "generated_date": "2026-12-21",
+  "portal_batch_id": "BATCH-046-R1",
+  "portal_total_finds": 9330,
+  "workers": 10,
+  "attempted": 140,
+  "added": 140,
+  "error_count": 0,
+  "errors": {},
+  "phase6_by_region": {
+    "eu": {
+      "HIGH_RES_REPRODUCED": 43,
+      "MORPHOLOGY_CHANGED": 10
+    },
+    "cascadia": {
+      "HIGH_RES_REPRODUCED": 29,
+      "MORPHOLOGY_CHANGED": 7
+    },
+    "hawaii": {
+      "HIGH_RES_REPRODUCED": 49,
+      "MORPHOLOGY_CHANGED": 2
+    }
+  },
+  "total_verified_records": 202,
+  "total_status_counts": {
+    "HIGH_RES_REPRODUCED": 161,
+    "MORPHOLOGY_CHANGED": 41
+  }
+}
