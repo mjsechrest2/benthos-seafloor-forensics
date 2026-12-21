@@ -147,3 +147,40 @@ class TestMetricsAndClassification(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestTiffAndEmodnet(unittest.TestCase):
+    def test_build_wcs_url_uses_2_0_1(self):
+        from multires.providers.emodnet import build_wcs_url
+        url = build_wcs_url(24.2, 36.6, 24.5, 36.9)
+        self.assertIn("version=2.0.1", url)
+        self.assertIn("coverageId=emodnet__mean", url)
+        self.assertIn("subset=Lat(36.60000,36.90000)", url)
+        self.assertIn("subset=Long(24.20000,24.50000)", url)
+
+    def test_read_minimal_strip_float32_tiff(self):
+        import struct
+        from multires.tiff_io import read_float32_tiff
+        # Minimal 2x2 little-endian uncompressed Float32 strip TIFF
+        pixels = struct.pack("<4f", -10.5, -20.0, -30.25, -40.0)
+        pixel_off = 8 + 2 + 8 * 12 + 4
+        entries = [
+            (256, 4, 1, struct.pack("<I", 2)),          # ImageWidth
+            (257, 4, 1, struct.pack("<I", 2)),          # ImageLength
+            (258, 3, 1, struct.pack("<HH", 32, 0)),     # BitsPerSample
+            (259, 3, 1, struct.pack("<HH", 1, 0)),      # Compression=1
+            (273, 4, 1, struct.pack("<I", pixel_off)),  # StripOffsets
+            (278, 4, 1, struct.pack("<I", 2)),          # RowsPerStrip
+            (279, 4, 1, struct.pack("<I", len(pixels))),# StripByteCounts
+            (339, 3, 1, struct.pack("<HH", 3, 0)),      # SampleFormat=IEEEFloat
+        ]
+        ifd = struct.pack("<H", len(entries))
+        for tag, ttype, count, val in entries:
+            ifd += struct.pack("<HHI", tag, ttype, count) + val
+        ifd += struct.pack("<I", 0)
+        raw = b"II" + struct.pack("<HI", 42, 8) + ifd + pixels
+        tif = read_float32_tiff(raw)
+        self.assertEqual(tif.width, 2)
+        self.assertEqual(tif.height, 2)
+        self.assertAlmostEqual(float(tif.array[0, 0]), -10.5)
+        self.assertAlmostEqual(float(tif.array[1, 1]), -40.0)

@@ -1,0 +1,187 @@
+{
+  "schema_version": "1.0.0",
+  "generated_date": "2026-12-21",
+  "portal_batch_id": "BATCH-046-R1",
+  "portal_total_finds": 9330,
+  "emodnet_live_comparison": {
+    "BEN-MED-R001": {
+      "shape_emodnet": [
+        230,
+        230
+      ],
+      "shape_gmrt": [
+        547,
+        439
+      ],
+      "cell_m_emodnet": 104.9,
+      "cell_m_gmrt": 48.8,
+      "emodnet_valid_pct": 100.0,
+      "gmrt_swath_pct": 16.29,
+      "valid_frac": 1.0,
+      "hp_low_peak_m": 606.74,
+      "hp_high_peak_m": 597.02,
+      "hp_ratio": 0.984,
+      "centroid_offset_km": 1.525,
+      "iou_50": 0.6375,
+      "polarity_flipped": false,
+      "status": "HIGH_RES_REPRODUCED",
+      "geological_confirmation": false
+    },
+    "BEN-MED-R002": {
+      "shape_emodnet": [
+        231,
+        231
+      ],
+      "shape_gmrt": [
+        547,
+        438
+      ],
+      "cell_m_emodnet": 104.5,
+      "cell_m_gmrt": 48.9,
+      "emodnet_valid_pct": 100.0,
+      "gmrt_swath_pct": 16.78,
+      "valid_frac": 1.0,
+      "hp_low_peak_m": 331.01,
+      "hp_high_peak_m": 338.56,
+      "hp_ratio": 1.0228,
+      "centroid_offset_km": 2.465,
+      "iou_50": 0.6827,
+      "polarity_flipped": false,
+      "status": "MORPHOLOGY_CHANGED",
+      "geological_confirmation": false
+    },
+    "BEN-MED-R003": {
+      "shape_emodnet": [
+        230,
+        230
+      ],
+      "shape_gmrt": [
+        547,
+        440
+      ],
+      "cell_m_emodnet": 105.0,
+      "cell_m_gmrt": 48.8,
+      "emodnet_valid_pct": 100.0,
+      "gmrt_swath_pct": 19.83,
+      "valid_frac": 1.0,
+      "hp_low_peak_m": -485.36,
+      "hp_high_peak_m": -320.97,
+      "hp_ratio": 0.6613,
+      "centroid_offset_km": 1.049,
+      "iou_50": 0.5413,
+      "polarity_flipped": true,
+      "status": "NOT_REPRODUCED",
+      "geological_confirmation": false
+    },
+    "BEN-BLK-R001": {
+      "shape_emodnet": [
+        230,
+        230
+      ],
+      "shape_gmrt": [
+        614,
+        440
+      ],
+      "cell_m_emodnet": 99.9,
+      "cell_m_gmrt": 43.5,
+      "emodnet_valid_pct": 100.0,
+      "gmrt_swath_pct": 91.52,
+      "valid_frac": 1.0,
+      "hp_low_peak_m": -602.99,
+      "hp_high_peak_m": -507.04,
+      "hp_ratio": 0.8409,
+      "centroid_offset_km": 1.588,
+      "iou_50": 0.8415,
+      "polarity_flipped": false,
+      "status": "HIGH_RES_REPRODUCED",
+      "geological_confirmation": false
+    },
+    "BEN-IRV-582": {
+      "shape_emodnet": [
+        230,
+        230
+      ],
+      "shape_gmrt": [
+        563,
+        438
+      ],
+      "cell_m_emodnet": 103.7,
+      "cell_m_gmrt": 47.6,
+      "emodnet_valid_pct": 100.0,
+      "gmrt_swath_pct": 0.0,
+      "valid_frac": 1.0,
+      "hp_low_peak_m": 1177.91,
+      "hp_high_peak_m": 1079.74,
+      "hp_ratio": 0.9167,
+      "centroid_offset_km": 1.02,
+      "iou_50": 0.8279,
+      "polarity_flipped": false,
+      "status": "HIGH_RES_REPRODUCED",
+      "geological_confirmation": false
+    }
+  },
+  "mid_atlantic_canyon_benchmark": {
+    "baltimore_canyon": {
+      "bbox_epsg4326": [
+        -74.0,
+        37.8,
+        -73.6,
+        38.2
+      ],
+      "cell_m": 155.9,
+      "dem_all_valid_pct": 100.0,
+      "bag_zero_masked_valid_pct": 74.77,
+      "dem_all_datum": "EGM2008 (crm_vol2_2023)",
+      "bag_datum": "UNKNOWN (W00358)",
+      "datum_mode": "ALLOW_HIGHPASS_ONLY",
+      "dem_range_m": [
+        -2055.47,
+        -71.01
+      ],
+      "bag_range_m": [
+        -2055.43,
+        -128.02
+      ],
+      "valid_frac": 0.8521,
+      "hp_low_peak_m": 489.41,
+      "hp_high_peak_m": 789.8,
+      "hp_ratio": 1.6138,
+      "centroid_offset_km": 0.613,
+      "iou_50": 0.7665,
+      "polarity_flipped": false,
+      "status": "MORPHOLOGY_CHANGED",
+      "geological_confirmation": false
+    },
+    "washington_canyon": {
+      "bbox_epsg4326": [
+        -74.5,
+        37.2,
+        -74.1,
+        37.6
+      ],
+      "cell_m": 156.5,
+      "dem_all_valid_pct": 100.0,
+      "bag_zero_masked_valid_pct": 84.4,
+      "dem_all_datum": "EGM2008 (crm_vol2_2023)",
+      "bag_datum": "UNKNOWN (W00358)",
+      "datum_mode": "ALLOW_HIGHPASS_ONLY",
+      "dem_range_m": [
+        -1897.6,
+        -63.96
+      ],
+      "bag_range_m": [
+        -1915.45,
+        -88.71
+      ],
+      "valid_frac": 0.9845,
+      "hp_low_peak_m": 429.7,
+      "hp_high_peak_m": 729.14,
+      "hp_ratio": 1.6969,
+      "centroid_offset_km": 0.566,
+      "iou_50": 0.7862,
+      "polarity_flipped": false,
+      "status": "MORPHOLOGY_CHANGED",
+      "geological_confirmation": false
+    }
+  }
+}
