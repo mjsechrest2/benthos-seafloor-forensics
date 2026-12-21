@@ -219,12 +219,33 @@ def main() -> None:
     if bad_urls:
         fail(f"Non-HTTPS or missing URLs: {len(bad_urls)} e.g. {bad_urls[:5]}")
 
+    # 7. Optional Multi-Resolution Verification Sidecars (isolated, read-only join)
+    mr_msg = ""
+    ev_path = ROOT / "docs" / "data" / "multires_evidence.json"
+    inv_path = ROOT / "docs" / "data" / "multires_coverage_inventory.json"
+    if ev_path.exists() or inv_path.exists():
+        import sys as _sys
+        _sys.path.insert(0, str(ROOT / "engine"))
+        from multires.schema import validate_evidence_sidecar, validate_coverage_inventory
+        if ev_path.exists():
+            ev_data = json.loads(ev_path.read_text(encoding="utf-8"))
+            ev_errs = validate_evidence_sidecar(ev_data, valid_site_ids=set(ids), expected_total_finds=len(records))
+            if ev_errs:
+                fail(f"multires_evidence.json validation failed: {ev_errs[:5]}")
+            mr_msg += f", multires_evidence={len(ev_data.get('items', {}))}"
+        if inv_path.exists():
+            inv_data = json.loads(inv_path.read_text(encoding="utf-8"))
+            inv_errs = validate_coverage_inventory(inv_data)
+            if inv_errs:
+                fail(f"multires_coverage_inventory.json validation failed: {inv_errs[:5]}")
+            mr_msg += f", multires_regions={len(inv_data.get('regions', {}))}"
+
     print(
         f"[CI GATE OK] {ver['version']} ({ver['batch_id']}) — "
         f"{len(records)} records ({len(catalog)} catalog, {len(leads)} leads), "
         f"0 dup IDs, 0 category drift, JPEGs missing=0 orphaned=0 ({len(ref_imgs)}), "
         f"0 shallow/null leads, 100% lead provenance, 100% HTTPS URLs, "
-        f"0 dedup violations (<{CATALOG_DEDUP_KM}km catalog / <{LEAD_DEDUP_KM}km lead)."
+        f"0 dedup violations (<{CATALOG_DEDUP_KM}km catalog / <{LEAD_DEDUP_KM}km lead){mr_msg}."
     )
 
 

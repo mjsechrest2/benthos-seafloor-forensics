@@ -1,0 +1,172 @@
+{
+  "schema_version": "1.0.0",
+  "generated_date": "2026-12-21",
+  "portal_batch_id": "BATCH-046-R1",
+  "portal_total_finds": 9330,
+  "notes": "Empirical live-API survey overlap audit across NOAA NCEI multibeam_dynamic (ArcGIS REST v11.5), DEM_all/bag_bathymetry ImageServers, EMODnet WCS 2.0.1 (emodnet__mean DTM 2024), USGS CMGDS, and NOAA Ocean Exploration. Trackline intersection does not guarantee full swath coverage over a point coordinate.",
+  "regions": {
+    "us_mid_atlantic": {
+      "role": "engineering_negative_control_testbed",
+      "bbox_epsg4326": [
+        -75.5,
+        36.8,
+        -72.5,
+        39.5
+      ],
+      "benthos_record_count": 0,
+      "covered_benthos_count": 0,
+      "coverage_pct": 0.0,
+      "ncei_multibeam_surveys": 93,
+      "baltimore_canyon_surveys": 34,
+      "washington_canyon_surveys": 34,
+      "oer_okeanos_surveys": 17,
+      "usgs_surveys": 1,
+      "dem_all_primary": {
+        "layer": "crm_vol2_2023",
+        "nominal_resolution_m": 30.9,
+        "vertical_datum": "EGM2008",
+        "url": "https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_all/ImageServer"
+      },
+      "bag_primary": {
+        "survey_id": "W00358",
+        "nominal_resolution_m": 111.0,
+        "vertical_datum": "UNKNOWN",
+        "zero_fill_caveat": "No GDAL_NODATA tag (42113); 0.0 encodes uncovered cells (25.2% Baltimore, 15.6% Washington).",
+        "url": "https://gis.ngdc.noaa.gov/arcgis/rest/services/bag_bathymetry/ImageServer"
+      }
+    },
+    "cascadia_us_west_coast": {
+      "role": "primary_noaa_validation_theater",
+      "bbox_epsg4326": [
+        -130.0,
+        32.0,
+        -117.0,
+        49.0
+      ],
+      "benthos_record_count": 62,
+      "covered_benthos_count": 56,
+      "missed_benthos_count": 6,
+      "coverage_pct": 90.32,
+      "distinct_ncei_surveys": 259,
+      "year_range": [
+        1981,
+        2022
+      ],
+      "oer_okeanos_surveys": 11,
+      "usgs_surveys": 1,
+      "tier_breakdown": {
+        "published": {
+          "total": 1,
+          "covered": 1
+        },
+        "irv": {
+          "total": 20,
+          "covered": 20
+        },
+        "benchmark": {
+          "total": 5,
+          "covered": 5
+        },
+        "lead": {
+          "total": 36,
+          "covered": 30
+        }
+      }
+    },
+    "hawaii_central_pacific": {
+      "role": "secondary_noaa_validation_theater",
+      "bbox_epsg4326": [
+        -162.0,
+        15.0,
+        -152.0,
+        26.0
+      ],
+      "benthos_record_count": 57,
+      "covered_benthos_count": 52,
+      "missed_benthos_count": 5,
+      "coverage_pct": 91.23,
+      "distinct_ncei_surveys": 142,
+      "year_range": [
+        1984,
+        2022
+      ],
+      "tier_breakdown": {
+        "irv": {
+          "total": 2,
+          "covered": 2
+        },
+        "lead": {
+          "total": 55,
+          "covered": 50
+        }
+      }
+    },
+    "emodnet_europe": {
+      "role": "regional_wcs_dtm_theater",
+      "bbox_epsg4326": [
+        -15.0,
+        30.0,
+        42.0,
+        66.0
+      ],
+      "benthos_record_count": 83,
+      "covered_benthos_count": 83,
+      "missed_benthos_count": 0,
+      "coverage_pct": 100.0,
+      "wcs_endpoint": "https://ows.emodnet-bathymetry.eu/wcs",
+      "coverage_id": "emodnet__mean",
+      "nominal_resolution_m": 115.0,
+      "vertical_datum": "LAT",
+      "expanded_bbox_global_benthos_count": 1463,
+      "tier_breakdown": {
+        "published": {
+          "total": 4,
+          "covered": 4
+        },
+        "irv": {
+          "total": 18,
+          "covered": 18
+        },
+        "benchmark": {
+          "total": 8,
+          "covered": 8
+        },
+        "lead": {
+          "total": 53,
+          "covered": 53
+        }
+      }
+    }
+  },
+  "provider_status": {
+    "noaa_ncei_multibeam_dynamic": {
+      "status": "LIVE_HTTP_200",
+      "global_surveys": 3697,
+      "max_entered_date": "2024-04-01"
+    },
+    "noaa_ncei_dem_all": {
+      "status": "LIVE_HTTP_200",
+      "arcgis_version": "11.5",
+      "export_tiff": true
+    },
+    "noaa_ncei_bag_bathymetry": {
+      "status": "LIVE_HTTP_200",
+      "arcgis_version": "11.5",
+      "export_tiff": true
+    },
+    "noaa_ocean_exploration": {
+      "status": "VIA_NCEI_MULTIBEAM",
+      "global_surveys_okeanos_or_oer": 117
+    },
+    "emodnet_bathymetry_wcs": {
+      "status": "LIVE_HTTP_200",
+      "version": "2.0.1",
+      "dtm_release": "2024"
+    },
+    "usgs_cmgds": {
+      "status": "HTTP_403_BLOCKED_CURL",
+      "ncei_mirror_surveys": 21,
+      "note": "ERDDAP/THREDDS exist; direct curl returned 403."
+    }
+  }
+}

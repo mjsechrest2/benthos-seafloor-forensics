@@ -308,6 +308,20 @@
     }
     .lb-btn.primary { background: var(--cyan); color: #041018; border-color: var(--cyan); }
     .lb-btn:hover { filter: brightness(1.1); text-decoration: none; }
+    .lb-ev {
+      margin-top: 14px; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: rgba(6, 17, 30, 0.72);
+    }
+    .lb-ev.hidden { display: none; }
+    .lb-ev-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .lb-ev-title { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+    .lb-ev-badge { font-family: var(--mono); font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); background: rgba(255,255,255,0.04); }
+    .lb-ev-badge.avail { color: var(--cyan); border-color: rgba(56,189,248,0.45); background: rgba(56,189,248,0.10); }
+    .lb-ev-badge.repro { color: var(--emerald); border-color: rgba(52,211,153,0.45); background: rgba(52,211,153,0.10); }
+    .lb-ev-badge.warn { color: var(--amber); border-color: rgba(251,191,36,0.45); background: rgba(251,191,36,0.10); }
+    .lb-ev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px 12px; font-size: 12px; color: #cde0ef; }
+    .lb-ev-grid span { color: var(--muted); font-family: var(--mono); font-size: 10.5px; display: block; }
+    .lb-ev-note { margin: 8px 0 0; font-size: 12px; color: var(--muted); line-height: 1.45; }
 
     /* Panels / 3D / Map / Lab */
     .panel {
@@ -537,6 +551,7 @@
         <p id="lbHook" style="margin:0;color:#cde0ef;font-size:14.5px;"></p>
         <div class="lb-stats" id="lbStats"></div>
         <p id="lbNotes" style="margin:6px 0 0;color:var(--muted);font-size:12.5px;"></p>
+        <div id="lbEvidence" class="lb-ev hidden" aria-live="polite"></div>
         <div class="lb-actions" id="lbActions"></div>
       </div>
     </div>
@@ -731,6 +746,7 @@
       if (r.sector_id) chips.push(`<span class="lb-chip">Sector ${esc(r.sector_id)}</span>`);
       if (r.route_target) chips.push(`<span class="lb-chip">Routed → ${esc(r.route_target)}</span>`);
       document.getElementById("lbStats").innerHTML = chips.join("");
+      renderLightboxEvidence(r);
 
       const acts = [];
       if (r.lat != null && r.lon != null) {
@@ -1048,6 +1064,49 @@
           .catch(() => { LEADS_DETAIL_PROMISE = null; });
       }
       return LEADS_DETAIL_PROMISE;
+    }
+
+    let MULTIRES_EV = null, MULTIRES_EV_PROMISE = null;
+    function ensureMultiresEvidence() {
+      if (MULTIRES_EV) return Promise.resolve(MULTIRES_EV);
+      if (!MULTIRES_EV_PROMISE) {
+        MULTIRES_EV_PROMISE = fetch("data/multires_evidence.json")
+          .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
+          .then(d => { MULTIRES_EV = d; return d; })
+          .catch(() => { MULTIRES_EV_PROMISE = null; return null; });
+      }
+      return MULTIRES_EV_PROMISE;
+    }
+
+    function renderLightboxEvidence(r) {
+      const box = document.getElementById("lbEvidence");
+      if (!box) return;
+      box.classList.remove("hidden");
+      const paint = (data) => {
+        if (!CURRENT_LB || CURRENT_LB.id !== r.id) return;
+        const ev = (data && data.items && data.items[r.id]) || null;
+        if (!ev) {
+          box.innerHTML = `<div class="lb-ev-head"><span class="lb-ev-title">Bathymetric Evidence</span><span class="lb-ev-badge">GLOBAL_SCREEN_ONLY</span></div>` +
+            `<p class="lb-ev-note">Detected using GMRT v4.5 global screening. No regional higher-resolution verification record is indexed for this candidate yet.</p>`;
+          return;
+        }
+        const cls = ev.status === "HIGH_RES_REPRODUCED" ? "repro" : (ev.status === "HIGH_RES_DATA_AVAILABLE" ? "avail" : "warn");
+        const cells = [];
+        if (ev.best_provider) cells.push(`<div><span>Provider</span>${esc(ev.best_provider)}</div>`);
+        if (ev.best_survey_id) cells.push(`<div><span>Survey / Layer</span>${esc(ev.best_survey_id)}${ev.best_survey_year ? " (" + esc(String(ev.best_survey_year)) + ")" : ""}</div>`);
+        if (ev.overlapping_survey_count) cells.push(`<div><span>Overlapping Surveys</span>${esc(String(ev.overlapping_survey_count))}</div>`);
+        if (ev.best_grid_cell_size_m != null) cells.push(`<div><span>Grid Cell Size</span>~${esc(String(ev.best_grid_cell_size_m))} m</div>`);
+        cells.push(`<div><span>Vertical Datum</span>${esc(ev.best_vertical_datum || "UNKNOWN")} (${esc(ev.datum_mode || "ALLOW_HIGHPASS_ONLY")})</div>`);
+        const link = ev.access_url ? ` <a href="${esc(ev.access_url)}" target="_blank" rel="noopener">Dataset ↗</a>` : "";
+        box.innerHTML = `<div class="lb-ev-head"><span class="lb-ev-title">Bathymetric Evidence</span><span class="lb-ev-badge ${cls}">${esc(ev.status)}</span></div>` +
+          `<div class="lb-ev-grid">${cells.join("")}</div>` +
+          (ev.morphological_note ? `<p class="lb-ev-note">${esc(ev.morphological_note)}${link}</p>` : "");
+      };
+      if (MULTIRES_EV) paint(MULTIRES_EV);
+      else {
+        box.innerHTML = `<div class="lb-ev-head"><span class="lb-ev-title">Bathymetric Evidence</span><span class="lb-ev-badge">Checking…</span></div>`;
+        ensureMultiresEvidence().then(paint);
+      }
     }
 
     // Boot: load compact portal index (~1.18 MB vs 10.3 MB) + calibration manifest
