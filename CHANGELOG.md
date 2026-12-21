@@ -1,5 +1,11 @@
 # Benthos Changelog
 
+## v3.0 — Batch 046-R1.1 (2026-12-21, Held-Out Vent Recall & Re-Audit Closure)
+- **Held-Out InterRidge v3.4 Vent Recall (Live GMRT v4.5 `low`, `25/25` Tiles):** Measured **`36.0%`** (`9/25`) within `5 km`, **`52.0%`** (`13/25`) within `10 km`, and **`60.0%`** (`15/25`) within `16 km` at the `420 m` production threshold (median `|hp| = 307.4 m`). At `210 m`, recall rises to `60.0%` (`15/25`) within `5 km` and `92.0%` (`23/25`) within `16 km`.
+- **GMRT Multibeam Coverage (`layer=topo-mask`):** Verified **`22/25` (`88.0%`)** of sampled InterRidge vents sit directly on multibeam swath coverage (mean tile multibeam fraction: `59.8%`, median: `61.2%`).
+- **Renderless Records Verified:** Confirmed `BEN-ARC-R001` (`82.89694°N, -6.25583°E`) returns `0.0%` valid pixels (`100% NaN`) in GMRT v4.5 `low`; the other `9` renderless `published` records have no `lat`/`lon` in source data.
+- **Local Git Sync:** Aligned local working branch `HEAD` with `origin/main` (`67e08b7`).
+
 ## v3.0 — Batch 046-R1 (2026-12-21, Full Audit Remediation)
 - **Global `16.0 km` Haversine Deduplication:** Removed **`571`** duplicate GMRT leads (within-corridor & cross-corridor collisions, keeping higher `|relief|` lead) and deleted their `571` corresponding render JPEGs. Post-fix violations: **`0`**.
 - **Category-Drift Cleanup:** Standardized all automated depression leads (`resid ≤ -420 m`, previously split across `616` `Strange Terrain` and `281` `Abyssal Plains`) to **`Deep Depressions`** (`773` leads). Updated `docs/index.html` filter pill cleanly.

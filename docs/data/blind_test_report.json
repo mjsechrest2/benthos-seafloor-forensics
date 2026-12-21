@@ -159,5 +159,66 @@
       }
     }
   ],
-  "note": "Zero InterRidge v3.4 cataloged vents fall inside these 60 cached Batch 046 GeoTIFFs; this report therefore measures real-grid signal-injection recall and flat-plain FPR rather than held-out InterRidge vent recall. Full held-out vent recall requires fetching GMRT high-res grids around the 647 InterRidge sites."
+  "note": "Combines real-grid signal-injection recall (60 cached Batch 046 GeoTIFFs) with a live 25-vent held-out InterRidge v3.4 recall test and GMRT v4.5 layer=topo-mask multibeam coverage check. At the 420 m production threshold, 36.0% (9/25) of held-out vents yield a detection within 5 km and 60.0% (15/25) within 16 km (median |hp| = 307.4 m). 22/25 (88.0%) sampled vents sit on GMRT multibeam swath coverage. BEN-ARC-R001 (82.90 N) returns 0.0% valid pixels in GMRT v4.5 low-res.",
+  "held_out_interridge_v34_vent_recall": {
+    "gmrt_layer": "topo",
+    "gmrt_resolution": "low",
+    "tile_span_deg": 1.6,
+    "vents_sampled": 25,
+    "vents_fetched_ok": 25,
+    "recall_at_420m": {
+      "within_5km": {
+        "hits": 9,
+        "total": 25,
+        "rate_pct": 36.0
+      },
+      "within_10km": {
+        "hits": 13,
+        "total": 25,
+        "rate_pct": 52.0
+      },
+      "within_16km": {
+        "hits": 15,
+        "total": 25,
+        "rate_pct": 60.0
+      },
+      "anywhere_in_tile": {
+        "hits": 25,
+        "total": 25,
+        "rate_pct": 100.0
+      }
+    },
+    "recall_at_210m": {
+      "within_5km": {
+        "hits": 15,
+        "total": 25,
+        "rate_pct": 60.0
+      },
+      "within_16km": {
+        "hits": 23,
+        "total": 25,
+        "rate_pct": 92.0
+      }
+    },
+    "median_abs_hp_at_vent_m": 307.4
+  },
+  "multibeam_coverage_sample": {
+    "definition": "GMRT v4.5 layer=topo-mask finite pixel fraction (multibeam swath coverage vs NaN)",
+    "tiles_measured": 25,
+    "mean_tile_multibeam_pct": 59.8,
+    "median_tile_multibeam_pct": 61.2,
+    "vents_on_multibeam": 22,
+    "vents_on_multibeam_pct": 88.0
+  },
+  "ben_arc_r001_gmrt_coverage": {
+    "lat": 82.89694,
+    "lon": -6.25583,
+    "gmrt_resolution": "low",
+    "valid_pixel_pct": 0.0,
+    "shape": [
+      834,
+      117
+    ],
+    "finding": "100% NaN in GMRT v4.5 global low-res grid; cannot be rendered from GMRT."
+  }
 }
