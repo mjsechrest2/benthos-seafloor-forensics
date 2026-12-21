@@ -93,7 +93,10 @@ def read_float32_tiff(raw: bytes) -> GeoTiffData:
         tile_offsets: List[int] = [int(v) for v in tags[324]]
         tile_bytes: List[int] = [int(v) for v in tags[325]]
         tiles_across = (width + tile_w - 1) // tile_w
+        arr.fill(np.nan)
         for idx, (off, nbytes) in enumerate(zip(tile_offsets, tile_bytes)):
+            if off == 0 or nbytes == 0 or off + nbytes > len(raw):
+                continue
             ty = (idx // tiles_across) * tile_h
             tx = (idx % tiles_across) * tile_w
             tile = np.frombuffer(raw[off : off + nbytes], dtype=dtype).reshape((tile_h, tile_w))

@@ -5,10 +5,25 @@
   "portal_total_finds": 9330,
   "direct_nos_bag_results": {
     "BEN-JDF-C003": {
-      "error": "cannot reshape array of size 0 into shape (128,128)"
+      "mode": "f=image",
+      "bytes": 131910,
+      "bag_zero_masked_valid_pct": 36.89,
+      "note": "GMRT compare skipped: TIFF buffer too short"
     },
     "BEN-JDF-R001": {
-      "error": "TIFF buffer too short"
+      "mode": "f=image",
+      "bytes": 262982,
+      "bag_zero_masked_valid_pct": 11.6,
+      "valid_frac": 0.5414,
+      "hp_low_peak_m": -254.69,
+      "hp_high_peak_m": -71.97,
+      "hp_ratio": 0.2826,
+      "centroid_offset_km": 5.717,
+      "iou_50": 0.401,
+      "polarity_flipped": true,
+      "hi_flat_fill": false,
+      "status": "INSUFFICIENT_COVERAGE",
+      "geological_confirmation": false
     }
   },
   "expanded_emodnet_catalog": {

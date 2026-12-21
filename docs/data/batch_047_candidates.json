@@ -1,0 +1,316 @@
+{
+  "schema_version": "1.0.0",
+  "batch_id": "BATCH-047-STAGING",
+  "generated_date": "2026-12-21",
+  "base_portal_batch": "BATCH-046-R1",
+  "base_portal_total": 9330,
+  "dedup_guards": {
+    "catalog_km": 5.0,
+    "lead_km": 16.0
+  },
+  "sectors_screened": [
+    {
+      "sector_id": "SWIR-B047-01",
+      "sector_name": "Southwest Indian Ridge (Dragon)",
+      "bbox_epsg4326": [
+        48.5,
+        -39.0,
+        51.5,
+        -36.0
+      ],
+      "grid_shape": [
+        862,
+        684
+      ],
+      "cell_m": 387.5,
+      "tile_gmrt_swath_pct": 6.8,
+      "raw_peaks_kept": 8
+    },
+    {
+      "sector_id": "CIR-B047-02",
+      "sector_name": "Central Indian Ridge (Kairei-Edmond)",
+      "bbox_epsg4326": [
+        68.5,
+        -26.5,
+        71.5,
+        -23.5
+      ],
+      "grid_shape": [
+        754,
+        685
+      ],
+      "cell_m": 442.0,
+      "tile_gmrt_swath_pct": 17.5,
+      "raw_peaks_kept": 8
+    },
+    {
+      "sector_id": "MCR-B047-03",
+      "sector_name": "Mid-Cayman Rise",
+      "bbox_epsg4326": [
+        -83.0,
+        17.0,
+        -80.5,
+        19.5
+      ],
+      "grid_shape": [
+        602,
+        571
+      ],
+      "cell_m": 462.1,
+      "tile_gmrt_swath_pct": 33.7,
+      "raw_peaks_kept": 8
+    },
+    {
+      "sector_id": "LAU-B047-04",
+      "sector_name": "Lau Basin / Tonga Arc",
+      "bbox_epsg4326": [
+        -178.0,
+        -22.5,
+        -175.0,
+        -19.5
+      ],
+      "grid_shape": [
+        733,
+        684
+      ],
+      "cell_m": 455.2,
+      "tile_gmrt_swath_pct": 99.0,
+      "raw_peaks_kept": 8
+    }
+  ],
+  "summary": {
+    "raw_peaks": 32,
+    "dropped_catalog_5km": 2,
+    "dropped_lead_16km": 13,
+    "dropped_intra_batch_16km": 2,
+    "accepted_new_candidates": 15,
+    "with_ncei_multibeam_overlap": 10
+  },
+  "candidates": [
+    {
+      "sector_id": "MCR-B047-03",
+      "sector_name": "Mid-Cayman Rise",
+      "lat": 18.83444,
+      "lon": -80.60088,
+      "depth_m": 2342.5,
+      "hp_residual_m": 2430.0,
+      "abs_hp_m": 2430.0,
+      "feature_type": "Seamount / Ridge Peak",
+      "local_gmrt_swath_pct": 40.5,
+      "ncei_overlapping_surveys": 1,
+      "multires_status": "HIGH_RES_DATA_AVAILABLE",
+      "candidate_id": "BEN-B47-001",
+      "geological_confirmation": false
+    },
+    {
+      "sector_id": "MCR-B047-03",
+      "sector_name": "Mid-Cayman Rise",
+      "lat": 18.65973,
+      "lon": -81.44298,
+      "depth_m": 1668.2,
+      "hp_residual_m": 2214.7,
+      "abs_hp_m": 2214.7,
+      "feature_type": "Seamount / Ridge Peak",
+      "local_gmrt_swath_pct": 100.0,
+      "ncei_overlapping_surveys": 2,
+      "multires_status": "HIGH_RES_DATA_AVAILABLE",
+      "candidate_id": "BEN-B47-002",
+      "geological_confirmation": false
+    },
+    {
+      "sector_id": "MCR-B047-03",
+      "sector_name": "Mid-Cayman Rise",
+      "lat": 17.78619,
+      "lon": -81.69737,
+      "depth_m": 6139.7,
+      "hp_residual_m": -2084.4,
+      "abs_hp_m": 2084.4,
+      "feature_type": "Deep Depression",
+      "local_gmrt_swath_pct": 85.1,
+      "ncei_overlapping_surveys": 2,
+      "multires_status": "HIGH_RES_DATA_AVAILABLE",
+      "candidate_id": "BEN-B47-003",
+      "geological_confirmation": false
+    },
+    {
+      "sector_id": "MCR-B047-03",
+      "sector_name": "Mid-Cayman Rise",
+      "lat": 17.88186,
+      "lon": -81.86404,
+      "depth_m": 1927.7,
+      "hp_residual_m": 1957.8,
+      "abs_hp_m": 1957.8,
+      "feature_type": "Seamount / Ridge Peak",
+      "local_gmrt_swath_pct": 100.0,
+      "ncei_overlapping_surveys": 1,
+      "multires_status": "HIGH_RES_DATA_AVAILABLE",
+      "candidate_id": "BEN-B47-004",
+      "geological_confirmation": false
+    },
+    {
+      "sector_id": "MCR-B047-03",
+      "sector_name": "Mid-Cayman Rise",
+      "lat": 18.8178,
+      "lon": -81.48246,
+      "depth_m": 6418.6,
+      "hp_residual_m": -1748.9,
+      "abs_hp_m": 1748.9,
+      "feature_type": "Deep Depression",
+      "local_gmrt_swath_pct": 100.0,
+      "ncei_overlapping_surveys": 1,
+      "multires_status": "HIGH_RES_DATA_AVAILABLE",
+      "candidate_id": "BEN-B47-005",
+      "geological_confirmation": false
+    },
+    {
+      "sector_id": "MCR-B047-03",
+      "sector_name": "Mid-Cayman Rise",
+      "lat": 18.78869,
+      "lon": -81.63596,
+      "depth_m": 6514.1,
+      "hp_residual_m": -1666.5,
+      "abs_hp_m": 1666.5,
+      "feature_type": "Deep Depression",
+      "local_gmrt_swath_pct": 100.0,
+      "ncei_overlapping_surveys": 2,
+      "multires_status": "HIGH_RES_DATA_AVAILABLE",
+      "candidate_id": "BEN-B47-006",
+      "geological_confirmation": false
+    },
+    {
+      "sector_id": "LAU-B047-04",
+      "sector_name": "Lau Basin / Tonga Arc",
+      "lat": -20.58607,
+      "lon": -177.17423,
+      "depth_m": 625.7,
+      "hp_residual_m": 1472.0,
+      "abs_hp_m": 1472.0,
+      "feature_type": "Seamount / Ridge Peak",
+      "local_gmrt_swath_pct": 100.0,
+      "ncei_overlapping_surveys": 1,
+      "multires_status": "HIGH_RES_DATA_AVAILABLE",
+      "candidate_id": "BEN-B47-007",
+      "geological_confirmation": false
+    },
+    {
+      "sector_id": "SWIR-B047-01",
+      "sector_name": "Southwest Indian Ridge (Dragon)",
+      "lat": -36.25784,
+      "lon": 48.64056,
+      "depth_m": 2181.4,
+      "hp_residual_m": 1380.6,
+      "abs_hp_m": 1380.6,
+      "feature_type": "Seamount / Ridge Peak",
+      "local_gmrt_swath_pct": 0.0,
+      "ncei_overlapping_surveys": 0,
+      "multires_status": "GLOBAL_SCREEN_ONLY",
+      "candidate_id": "BEN-B47-008",
+      "geological_confirmation": false
+    },
+    {
+      "sector_id": "LAU-B047-04",
+      "sector_name": "Lau Basin / Tonga Arc",
+      "lat": -22.33607,
+      "lon": -176.20351,
+      "depth_m": 35.8,
+      "hp_residual_m": 1295.7,
+      "abs_hp_m": 1295.7,
+      "feature_type": "Seamount / Ridge Peak",
+      "local_gmrt_swath_pct": 59.5,
+      "ncei_overlapping_surveys": 3,
+      "multires_status": "HIGH_RES_DATA_AVAILABLE",
+      "candidate_id": "BEN-B47-009",
+      "geological_confirmation": false
+    },
+    {
+      "sector_id": "LAU-B047-04",
+      "sector_name": "Lau Basin / Tonga Arc",
+      "lat": -21.7541,
+      "lon": -177.16984,
+      "depth_m": 372.5,
+      "hp_residual_m": 1287.2,
+      "abs_hp_m": 1287.2,
+      "feature_type": "Seamount / Ridge Peak",
+      "local_gmrt_swath_pct": 100.0,
+      "ncei_overlapping_surveys": 4,
+      "multires_status": "HIGH_RES_DATA_AVAILABLE",
+      "candidate_id": "BEN-B47-010",
+      "geological_confirmation": false
+    },
+    {
+      "sector_id": "SWIR-B047-01",
+      "sector_name": "Southwest Indian Ridge (Dragon)",
+      "lat": -37.45993,
+      "lon": 49.47511,
+      "depth_m": 954.6,
+      "hp_residual_m": 1239.4,
+      "abs_hp_m": 1239.4,
+      "feature_type": "Seamount / Ridge Peak",
+      "local_gmrt_swath_pct": 0.0,
+      "ncei_overlapping_surveys": 0,
+      "multires_status": "GLOBAL_SCREEN_ONLY",
+      "candidate_id": "BEN-B47-011",
+      "geological_confirmation": false
+    },
+    {
+      "sector_id": "LAU-B047-04",
+      "sector_name": "Lau Basin / Tonga Arc",
+      "lat": -21.34426,
+      "lon": -176.99854,
+      "depth_m": 534.5,
+      "hp_residual_m": 1194.7,
+      "abs_hp_m": 1194.7,
+      "feature_type": "Seamount / Ridge Peak",
+      "local_gmrt_swath_pct": 100.0,
+      "ncei_overlapping_surveys": 3,
+      "multires_status": "HIGH_RES_DATA_AVAILABLE",
+      "candidate_id": "BEN-B47-012",
+      "geological_confirmation": false
+    },
+    {
+      "sector_id": "SWIR-B047-01",
+      "sector_name": "Southwest Indian Ridge (Dragon)",
+      "lat": -37.81882,
+      "lon": 49.4224,
+      "depth_m": 3874.9,
+      "hp_residual_m": -1173.6,
+      "abs_hp_m": 1173.6,
+      "feature_type": "Deep Depression",
+      "local_gmrt_swath_pct": 100.0,
+      "ncei_overlapping_surveys": 0,
+      "multires_status": "GLOBAL_SCREEN_ONLY",
+      "candidate_id": "BEN-B47-013",
+      "geological_confirmation": false
+    },
+    {
+      "sector_id": "SWIR-B047-01",
+      "sector_name": "Southwest Indian Ridge (Dragon)",
+      "lat": -37.41463,
+      "lon": 50.45022,
+      "depth_m": 830.2,
+      "hp_residual_m": 1088.6,
+      "abs_hp_m": 1088.6,
+      "feature_type": "Seamount / Ridge Peak",
+      "local_gmrt_swath_pct": 0.0,
+      "ncei_overlapping_surveys": 0,
+      "multires_status": "GLOBAL_SCREEN_ONLY",
+      "candidate_id": "BEN-B47-014",
+      "geological_confirmation": false
+    },
+    {
+      "sector_id": "SWIR-B047-01",
+      "sector_name": "Southwest Indian Ridge (Dragon)",
+      "lat": -37.3554,
+      "lon": 49.90117,
+      "depth_m": 1185.7,
+      "hp_residual_m": 1044.3,
+      "abs_hp_m": 1044.3,
+      "feature_type": "Seamount / Ridge Peak",
+      "local_gmrt_swath_pct": 0.0,
+      "ncei_overlapping_surveys": 0,
+      "multires_status": "GLOBAL_SCREEN_ONLY",
+      "candidate_id": "BEN-B47-015",
+      "geological_confirmation": false
+    }
+  ]
+}
