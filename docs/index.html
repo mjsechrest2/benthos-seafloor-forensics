@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>Benthos v3.0 — Seafloor Bathymetry &amp; Anomaly Catalog</title>
   <meta property="og:title" content="Benthos v3.0 — Seafloor Bathymetry &amp; Anomaly Catalog" />
-  <meta property="og:description" content="71.3% of Earth\'s seabed lacks modern high-res coverage (Seabed 2030, Apr 2026). Explore 747 cataloged hydrothermal &amp; peer-reviewed sites alongside 8,583 deduplicated automated GMRT v4.5 topographic leads with 9,320 3D renders." />
+  <meta property="og:description" content="71.3% of Earth's seabed lacks modern high-res coverage (Seabed 2030, Apr 2026). Explore 747 cataloged hydrothermal &amp; peer-reviewed sites alongside 8,583 deduplicated automated GMRT v4.5 topographic leads with 9,320 3D renders." />
   <meta property="og:image" content="https://mjsechrest2.github.io/benthos-seafloor-forensics/assets/benthos_v3_intro_hero.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -277,7 +277,7 @@
     .lb-counter { font-family: var(--mono); font-size: 12px; color: var(--muted); }
     .lb-close {
       border: 1px solid var(--border); background: rgba(255,255,255,0.06); color: #fff;
-      width: 32px; height: 32px; border-radius: 50%; font-size: 18px; cursor: pointer;
+      width: 44px; height: 44px; border-radius: 50%; font-size: 20px; cursor: pointer;
     }
     .lb-media {
       position: relative; background: #040812; aspect-ratio: 3 / 2; max-height: 54vh;
@@ -286,7 +286,7 @@
     .lb-media img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .lb-nav {
       position: absolute; top: 50%; transform: translateY(-50%);
-      width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.24);
+      width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.24);
       background: rgba(4, 8, 18, 0.78); color: #fff; font-size: 20px; cursor: pointer;
       display: flex; align-items: center; justify-content: center;
     }
@@ -475,7 +475,7 @@
         <div class="map-bar">
           <div>
             <h2>Global Ocean Floor Map</h2>
-            <p style="margin:0;font-size:13px;color:var(--muted);">Rendered on HTML5 Canvas for smooth pan/zoom across 5,000+ coordinates. Emerald = published, cyan = InterRidge v3.4, amber = unconfirmed GMRT lead, slate = benchmark.</p>
+            <p style="margin:0;font-size:13px;color:var(--muted);">Rendered on HTML5 Canvas for smooth pan/zoom across 9,321 geolocated records. Emerald = published, cyan = InterRidge v3.4, amber = unconfirmed GMRT lead, slate = benchmark.</p>
           </div>
           <div class="pills" id="mapPills">
             <button class="pill active" data-mapfilter="all">All Mapped</button>
@@ -496,11 +496,11 @@
         </div>
         <div class="kpi-grid" id="labKpiGrid"></div>
         <div class="exports">
-          <a class="lb-btn" href="data/real_finds_portal.json" download>⬇ Full Catalog JSON</a>
-          <a class="lb-btn" href="data/batch_001_real_field_ledger.json" download>⬇ Field Ledger JSON</a>
-          <a class="lb-btn" href="data/benthos_gom_s01.geojson" download>⬇ GOM-S01 GeoJSON</a>
+          <a class="lb-btn" href="data/real_finds_portal.json" download>⬇ Full Catalog JSON (9.9 MB)</a>
+          <a class="lb-btn" href="data/batch_001_real_field_ledger.json" download>⬇ Field Ledger JSON (9.9 MB)</a>
+          <a class="lb-btn" href="data/benthos_global_catalog.geojson" download>⬇ Global GeoJSON (9,321)</a>
           <a class="lb-btn" href="data/benthos_gom_s01.kml" download>⬇ GOM-S01 KML</a>
-          <a class="lb-btn" href="data/benthos_gom_s01.csv" download>⬇ GOM-S01 CSV</a>
+          <a class="lb-btn" href="data/benthos_global_catalog.csv" download>⬇ Global CSV (9,330)</a>
           <a class="lb-btn" href="data/routing_pelagos.json" target="_blank" rel="noopener">Pelagos Handoffs ↗</a>
           <a class="lb-btn" href="data/routing_chthonos.json" target="_blank" rel="noopener">Chthonos Handoffs ↗</a>
           <a class="lb-btn" href="methodology.html" target="_blank" rel="noopener">Methodology &amp; Limitations ↗</a>
@@ -520,7 +520,7 @@
   </main>
 
   <!-- Lightbox Modal -->
-  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Record details">
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
     <div class="lb-box">
       <div class="lb-top">
         <span class="lb-counter" id="lbCounter">1 / 1</span>
@@ -542,7 +542,7 @@
     </div>
   </div>
 
-  <div class="toast hidden" id="toast">Link copied!</div>
+  <div class="toast hidden" id="toast" role="status" aria-live="polite">Link copied!</div>
 
   <footer>
     <strong>Benthos v3.0</strong> · Bathymetry previews from <strong>GMRT v4.5</strong> (Ryan et al., 2009; Lamont-Doherty Earth Observatory) · Vent baseline from <strong>InterRidge v3.4</strong> (Beaulieu &amp; Szafranski, 2020; PANGAEA) · Coverage metric: <strong>Seabed 2030 / IHO</strong> (Apr 2026).<br/>
@@ -696,10 +696,12 @@
         document.querySelectorAll("#galleryPills .pill").forEach(x => x.classList.remove("active"));
         p.classList.add("active");
         currentFilter = p.dataset.filter;
+        if (currentFilter === "tier:lead" || currentFilter === "cones" || currentFilter === "pits") { ensureLeadsDetail().then(() => applyGalleryFilter()); }
         applyGalleryFilter();
       });
     });
-    document.getElementById("gallerySearch").addEventListener("input", () => applyGalleryFilter(false));
+    let _searchTimer = null;
+    document.getElementById("gallerySearch").addEventListener("input", () => { clearTimeout(_searchTimer); _searchTimer = setTimeout(() => { ensureLeadsDetail().then(() => applyGalleryFilter(false)); }, 120); });
     document.getElementById("gallerySort").addEventListener("change", () => applyGalleryFilter(false));
 
     // Lightbox
@@ -708,7 +710,8 @@
       const r = filteredFinds[activeLbIndex];
       const tm = TIER_META[r.source_tier] || TIER_META.lead;
       document.getElementById("lbCounter").textContent = `${(activeLbIndex + 1).toLocaleString()} / ${filteredFinds.length.toLocaleString()}`;
-      document.getElementById("lbCat").textContent = `${tm.label.toUpperCase()} · ${r.category}`;
+      document.getElementById("lbCat").textContent = `${tm.label.toUpperCase()}${r.source_tier === "lead" ? " (UNCONFIRMED)" : ""} · ${r.category}`;
+      if (r.source_tier === "lead" && !r._detailLoaded) { ensureLeadsDetail().then(() => { if (filteredFinds[activeLbIndex] && filteredFinds[activeLbIndex].id === r.id) { document.getElementById("lbHook").textContent = r.hook || ""; document.getElementById("lbNotes").textContent = r.notes || ""; } }); }
       document.getElementById("lbTitle").textContent = r.name;
       document.getElementById("lbHook").textContent = r.hook || "";
       document.getElementById("lbNotes").textContent = r.notes || "";
@@ -795,7 +798,7 @@
           weight: 0.7,
           fillOpacity: 0.88
         }).addTo(mapLayer);
-        const thumb = r.img ? `<img src="${esc(r.img)}" style="width:210px;aspect-ratio:3/2;object-fit:cover;border-radius:7px;margin-bottom:6px;display:block;" />` : "";
+        const thumb = r.img ? `<img src="${esc(r.img)}" alt="${esc(r.name)}" style="width:210px;aspect-ratio:3/2;object-fit:cover;border-radius:7px;margin-bottom:6px;display:block;" />` : "";
         marker.bindPopup(`
           <div style="font-family:Inter,sans-serif;max-width:220px;">
             ${thumb}
@@ -1004,16 +1007,60 @@
         </tr>`).join("");
     }
 
-    // Boot: load lean external JSON files in parallel
+    // Compact portal index hydration + lazy detail shard (-88.6% initial payload)
+    let LEADS_DETAIL = null;
+    let LEADS_DETAIL_PROMISE = null;
+    function hydrateIndex(idx) {
+      const cats = idx.cats || [], tiers = idx.tiers || [];
+      const imgUrl = (id, flag) => flag === 1 ? `assets/finds/${id}.jpg` : (flag || null);
+      const catRecs = (idx.cat_rows || []).map(r => ({
+        id: r[0], name: r[1], category: cats[r[2]], source_tier: tiers[r[3]],
+        depth_m: r[4], lat: r[5], lon: r[6], sector_id: r[7],
+        hook: r[8], notes: r[9], url: r[10], img: imgUrl(r[0], r[11]),
+        route_target: r[12] || null
+      }));
+      const leadRecs = (idx.lead_rows || []).map(r => ({
+        id: r[0], name: r[1], category: cats[r[2]], source_tier: "lead",
+        depth_m: r[3], lat: r[4], lon: r[5], sector_id: r[6],
+        img: imgUrl(r[0], r[7]), hook: "", notes: "",
+        url: `https://www.gmrt.org/GMRTMapTool/?lon=${r[5]}&lat=${r[4]}`,
+        _detailLoaded: false
+      }));
+      return catRecs.concat(leadRecs);
+    }
+    async function ensureLeadsDetail() {
+      if (LEADS_DETAIL) return LEADS_DETAIL;
+      if (!LEADS_DETAIL_PROMISE) {
+        LEADS_DETAIL_PROMISE = fetch("data/leads_detail.json")
+          .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
+          .then(d => {
+            LEADS_DETAIL = d;
+            const items = d.items || {};
+            for (const rec of REAL_FINDS) {
+              if (rec.source_tier === "lead" && !rec._detailLoaded && items[rec.id]) {
+                const [hook, notes, url] = items[rec.id];
+                rec.hook = hook; rec.notes = notes; rec.url = url;
+                rec._detailLoaded = true;
+              }
+            }
+            return d;
+          })
+          .catch(() => { LEADS_DETAIL_PROMISE = null; });
+      }
+      return LEADS_DETAIL_PROMISE;
+    }
+
+    // Boot: load compact portal index (~1.18 MB vs 10.3 MB) + calibration manifest
     async function boot() {
       try {
         const [portalRes, manifestRes] = await Promise.all([
-          fetch("data/real_finds_portal.json"),
+          fetch("data/portal_index.json"),
           fetch("data/benthos_manifest.json"),
         ]);
+        if (!portalRes.ok || !manifestRes.ok) throw new Error(`HTTP ${portalRes.status}/${manifestRes.status}`);
         const portal = await portalRes.json();
         MANIFEST = await manifestRes.json();
-        REAL_FINDS = portal.records || [];
+        REAL_FINDS = hydrateIndex(portal);
 
         const c = portal.counts || {};
         const total = c.total_real_finds ?? REAL_FINDS.length;
@@ -1050,7 +1097,7 @@
           if (idx >= 0) openLightbox(idx);
         }
       } catch (err) {
-        document.getElementById("galleryGrid").innerHTML = `<div class="loading-box">Failed to load catalog data. Please refresh.</div>`;
+        document.getElementById("galleryGrid").innerHTML = `<div class="loading-box">Failed to load catalog data. <button class="pill" onclick="boot()" style="margin-left:8px;">Retry</button></div>`;
       }
     }
     boot();

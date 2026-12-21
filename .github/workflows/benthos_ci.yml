@@ -1,0 +1,64 @@
+name: Benthos CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: benthos-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+  PYTHONPATH: engine
+
+jobs:
+  verify:
+    name: Tests, Reconciliation, Dedup & Portal Integrity Gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Set up Node.js (inline JS syntax verification)
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install scientific test dependencies
+        run: python -m pip install --upgrade pip && pip install numpy scipy
+
+      - name: Run unit test suite
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: Run Benthos CI hard-fail integrity gate
+        run: python engine/ci_gate.py
+
+      - name: Verify inline JS syntax in docs/index.html
+        run: |
+          python - << 'EOF'
+          import re, subprocess, tempfile, sys
+          html = open("docs/index.html", encoding="utf-8").read()
+          blocks = re.findall(r"<script(?![^>]*src=)[^>]*>(.*?)</script>", html, flags=re.S | re.I)
+          for i, code in enumerate(blocks):
+              with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as f:
+                  f.write(code)
+                  p = f.name
+              r = subprocess.run(["node", "--check", p], capture_output=True, text=True)
+              if r.returncode != 0:
+                  print(f"JS syntax error in inline script #{i}:\n{r.stderr}", file=sys.stderr)
+                  sys.exit(1)
+          print(f"Verified {len(blocks)} inline <script> block(s) with node --check.")
+          EOF
