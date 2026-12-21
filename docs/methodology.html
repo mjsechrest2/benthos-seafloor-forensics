@@ -75,5 +75,44 @@
     <p>Lead counts and cone-vs-depression ratio depend strongly on the <code>420 m</code> cutoff: halving to <code>210 m</code> yields <code>317</code> raw extrema (<code>188+/129−</code>), the live <code>420 m</code> setting yields <code>96</code> (<code>72+/24−</code>), and doubling to <code>840 m</code> yields <code>27</code> (<code>27+/0−</code>, 100% peaks).</p>
   </div>
 </div>
+
+    <section class="panel" id="multires-verification" style="margin-top:20px;">
+      <h2>Multi-Resolution Bathymetry Verification (<code>multires_bathymetry_verifier</code>)</h2>
+      <p>
+        Alongside the frozen <strong>GMRT v4.5</strong> global screening baseline (9,330 records), Benthos runs an isolated
+        sidecar verification layer (<code>docs/data/multires_evidence.json</code>) checking candidates against independent
+        public regional datasets without mutating core catalog records or promoting topographic signals to confirmed geology.
+      </p>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Theater</th>
+              <th scope="col">Provider &amp; Layer</th>
+              <th scope="col">Verified</th>
+              <th scope="col">HIGH_RES_REPRODUCED</th>
+              <th scope="col">MORPHOLOGY_CHANGED</th>
+              <th scope="col">Vertical Datum Mode</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>EMODnet Europe</td><td>EMODnet DTM 2024 WCS 2.0.1 (<code>emodnet__mean</code>)</td><td>83</td><td>65</td><td>18</td><td><code>LAT</code> (<code>ALLOW_HIGHPASS_ONLY</code>)</td></tr>
+            <tr><td>Cascadia / US West Coast</td><td>NOAA NCEI <code>DEM_all</code></td><td>62</td><td>42</td><td>20</td><td><code>MSL / Sea Level</code> (<code>ALLOW_HIGHPASS_ONLY</code>)</td></tr>
+            <tr><td>Hawaii / Central Pacific</td><td>NOAA NCEI <code>DEM_all</code></td><td>57</td><td>54</td><td>3</td><td><code>EGM 2008 / MHW</code> (<code>ALLOW_HIGHPASS_ONLY</code>)</td></tr>
+            <tr><td><strong>Total Sidecar</strong></td><td><strong>EMODnet + NOAA NCEI</strong></td><td><strong>202</strong></td><td><strong>161 (79.7%)</strong></td><td><strong>41 (20.3%)</strong></td><td><strong>0 NOT_REPRODUCED · <code>geological_confirmation=false</code></strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:10px;">
+        <strong>Safeguards &amp; Sensitivity Testing:</strong> CI (<code>engine/ci_gate.py</code>) blocks guarded verdicts when fetch state is
+        incomplete, HTTP <code>206</code>, truncated, or coverage is <code>&lt;50%</code>. Raw depth differencing raises
+        <code>DatumMismatchError</code> unless datums match and are known. Resolution-sensitivity sweeps
+        (<code>native → 250 m → 500 m → 1,000 m</code>, <code>docs/data/multires_sensitivity_report.json</code>) show <code>0 / 2</code>
+        false positives on flat US Mid-Atlantic shelf negative controls (inner shelf <code>10.35 m</code>; shelf shoulder <code>193.49 m</code>)
+        and persistent detection across all resolutions for <code>BEN-JDF-C003</code>, <code>BEN-IRV-054</code>, <code>BEN-BLK-R001</code>,
+        Baltimore Canyon, and Washington Canyon.
+      </p>
+    </section>
+
 </body>
 </html>

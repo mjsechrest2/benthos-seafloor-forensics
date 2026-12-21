@@ -34,3 +34,10 @@
 
 ## v1.0 — Core Forensics Pipeline & Synthetic Calibration
 - Built equal-area tile pipeline, `GEBCO TID 10–17` provenance masking, `23`-tile synthetic `GOM-S01` calibration suite, spatial collision guards (`250 m`), and Pelagos/Chthonos routing.
+
+## Multi-Resolution Verification Layer (`multires_bathymetry_verifier`, 2026-12-21)
+- Added isolated `engine/multires/` subsystem (`schema.py`, `align.py`, `metrics.py`, `tiff_io.py`, `providers/noaa_ncei.py`, `providers/emodnet.py`) with stdlib/`numpy`/`scipy`/`pyproj` only (zero GDAL/rasterio).
+- Kept core catalog frozen (`9,330` total, `747` cataloged, `8,583` leads, `9,320` 3D renders, `portal_index.json` `1,181,346 B`); all multi-res data stored in lazy-loaded sidecars under `docs/data/`.
+- Verified **202 / 202** records across EMODnet Europe (`83`), Cascadia (`62`), and Hawaii (`57`): **`161` `HIGH_RES_REPRODUCED`** (`79.7%`), **`41` `MORPHOLOGY_CHANGED`** (`20.3%`), **`0` `NOT_REPRODUCED`**.
+- Ran Mid-Atlantic canyon benchmarks (Baltimore & Washington Canyons via `DEM_all` + `bag_bathymetry` `W00358` with `0.0` fill masking) and Section 6 resolution-sensitivity / negative-control sweep (`0/2` shelf false positives; `docs/data/multires_sensitivity_report.json`).
+- Added lazy-loaded **Bathymetric Evidence** lightbox panel (with GMRT vs High-Res relief bars), main gallery filter pills (`Multi-Res Verified`, `Reproduced`, `Morphology Changed`), CI safeguards in `engine/ci_gate.py`, and unit tests in `tests/test_multires.py`.

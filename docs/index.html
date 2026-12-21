@@ -443,6 +443,9 @@
           <button class="pill" data-filter="pits">Deep Depressions</button>
           <button class="pill" data-filter="Deep Gas Plumes">Gas Plumes</button>
           <button class="pill" data-filter="Ancient Ruins">Ancient Ruins</button>
+          <button class="pill" data-filter="mr:any" id="pillMrAny">Multi-Res Verified (202)</button>
+          <button class="pill" data-filter="mr:HIGH_RES_REPRODUCED">Reproduced (161)</button>
+          <button class="pill" data-filter="mr:MORPHOLOGY_CHANGED">Morphology Changed (41)</button>
         </div>
         <div class="controls-right">
           <select id="gallerySort" class="sort-select" aria-label="Sort catalog records">
@@ -625,8 +628,18 @@
     function applyGalleryFilter(keepCount = false) {
       if (!keepCount) visibleGalleryCount = GALLERY_PAGE_SIZE;
       const q = document.getElementById("gallerySearch").value.trim().toLowerCase();
+      if (currentFilter.startsWith("mr:") && !MULTIRES_EV) {
+        ensureMultiresEvidence().then(() => applyGalleryFilter(keepCount));
+        return;
+      }
+      const mrItems = (MULTIRES_EV && MULTIRES_EV.items) || {};
       filteredFinds = REAL_FINDS.filter(r => {
-        if (currentFilter.startsWith("tier:")) {
+        if (currentFilter === "mr:any") {
+          if (!mrItems[r.id]) return false;
+        } else if (currentFilter.startsWith("mr:")) {
+          const ev = mrItems[r.id];
+          if (!ev || ev.status !== currentFilter.slice(3)) return false;
+        } else if (currentFilter.startsWith("tier:")) {
           if (r.source_tier !== currentFilter.slice(5)) return false;
         } else if (currentFilter === "pits") {
           if (r.category !== "Deep Depressions" && r.category !== "Strange Terrain" && !/Deep Depression|pit/i.test((r.name || "") + " " + (r.hook || ""))) return false;
