@@ -5,5 +5,20 @@
   "earth_ocean_unmapped_pct": 71.3,
   "earth_ocean_mapped_pct": 28.7,
   "mapped_as_of": "April 2026 (Seabed 2030 / IHO)",
-  "phase": "Global Ocean Catalog (Batch 029 — 5,087 Records, Red-Team Audited)"
+  "phase": "Global Ocean Catalog (Batch 046-R1 \u2014 9,330 Records, Audit-Remediated)",
+  "batch_id": "BATCH-046-R1",
+  "updated_date": "2026-12-21",
+  "counts": {
+    "total_real_finds": 9330,
+    "strange_and_novel": 9015,
+    "controls_and_benchmarks": 315,
+    "cataloged_sites": 747,
+    "interridge_v34_sites": 647,
+    "curated_published_and_benchmarks": 100,
+    "automated_gmrt_leads": 8583,
+    "rendered_3d_models": 9320,
+    "purged_shallow_land_leads": 13,
+    "purged_spike_artifacts": 1,
+    "purged_dedup_16km_leads": 571
+  }
 }

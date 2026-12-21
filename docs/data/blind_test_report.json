@@ -1,0 +1,163 @@
+{
+  "test_type": "real_grid_injection_and_flat_control",
+  "corridors_tested": 60,
+  "detector_params": {
+    "filter": "gaussian_hp",
+    "sigma_low": 2.0,
+    "sigma_high": 30.0,
+    "window_px": 21,
+    "min_abs_relief_m": 420.0,
+    "min_depth_m": 25.0
+  },
+  "overall_recovery": {
+    "injected": 269,
+    "recovered": 222,
+    "rate_pct": 82.5
+  },
+  "recovery_by_amplitude_m": {
+    "550": {
+      "injected": 53,
+      "recovered": 28,
+      "rate_pct": 52.8
+    },
+    "800": {
+      "injected": 55,
+      "recovered": 54,
+      "rate_pct": 98.2
+    },
+    "1200": {
+      "injected": 53,
+      "recovered": 53,
+      "rate_pct": 100.0
+    },
+    "-550": {
+      "injected": 56,
+      "recovered": 36,
+      "rate_pct": 64.3
+    },
+    "-800": {
+      "injected": 52,
+      "recovered": 51,
+      "rate_pct": 98.1
+    }
+  },
+  "flat_abyssal_control": {
+    "windows_tested": 36,
+    "false_alarms": 0,
+    "fpr_pct": 0.0,
+    "definition": "61x61 real GMRT v4.5 low-res windows with max(z)-min(z) < 150 m and depth > 25 m"
+  },
+  "threshold_sensitivity_5_corridors": [
+    {
+      "corridor": "AMS-HUNT-2086",
+      "shape": [
+        869,
+        912
+      ],
+      "210": {
+        "total": 121,
+        "peaks": 60,
+        "pits": 61
+      },
+      "420": {
+        "total": 44,
+        "peaks": 35,
+        "pits": 9
+      },
+      "840": {
+        "total": 12,
+        "peaks": 12,
+        "pits": 0
+      }
+    },
+    {
+      "corridor": "ARG-HUNT-2074",
+      "shape": [
+        921,
+        912
+      ],
+      "210": {
+        "total": 16,
+        "peaks": 3,
+        "pits": 13
+      },
+      "420": {
+        "total": 4,
+        "peaks": 0,
+        "pits": 4
+      },
+      "840": {
+        "total": 0,
+        "peaks": 0,
+        "pits": 0
+      }
+    },
+    {
+      "corridor": "ASC-HUNT-2067",
+      "shape": [
+        694,
+        912
+      ],
+      "210": {
+        "total": 36,
+        "peaks": 31,
+        "pits": 5
+      },
+      "420": {
+        "total": 9,
+        "peaks": 7,
+        "pits": 2
+      },
+      "840": {
+        "total": 1,
+        "peaks": 1,
+        "pits": 0
+      }
+    },
+    {
+      "corridor": "AZO-HUNT-2057",
+      "shape": [
+        952,
+        912
+      ],
+      "210": {
+        "total": 105,
+        "peaks": 59,
+        "pits": 46
+      },
+      "420": {
+        "total": 35,
+        "peaks": 26,
+        "pits": 9
+      },
+      "840": {
+        "total": 14,
+        "peaks": 14,
+        "pits": 0
+      }
+    },
+    {
+      "corridor": "BER-HUNT-2060",
+      "shape": [
+        846,
+        912
+      ],
+      "210": {
+        "total": 39,
+        "peaks": 35,
+        "pits": 4
+      },
+      "420": {
+        "total": 4,
+        "peaks": 4,
+        "pits": 0
+      },
+      "840": {
+        "total": 0,
+        "peaks": 0,
+        "pits": 0
+      }
+    }
+  ],
+  "note": "Zero InterRidge v3.4 cataloged vents fall inside these 60 cached Batch 046 GeoTIFFs; this report therefore measures real-grid signal-injection recall and flat-plain FPR rather than held-out InterRidge vent recall. Full held-out vent recall requires fetching GMRT high-res grids around the 647 InterRidge sites."
+}

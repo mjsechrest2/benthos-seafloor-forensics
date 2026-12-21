@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>Benthos v3.0 — Seafloor Bathymetry &amp; Anomaly Catalog</title>
   <meta property="og:title" content="Benthos v3.0 — Seafloor Bathymetry &amp; Anomaly Catalog" />
-  <meta property="og:description" content="71.3% of Earth's seabed lacks modern high-res coverage (Seabed 2030, Apr 2026). Explore 747 cataloged hydrothermal &amp; peer-reviewed sites alongside 9,154 automated GMRT v4.5 topographic leads with 9,891 3D renders." />
+  <meta property="og:description" content="71.3% of Earth\'s seabed lacks modern high-res coverage (Seabed 2030, Apr 2026). Explore 747 cataloged hydrothermal &amp; peer-reviewed sites alongside 8,583 deduplicated automated GMRT v4.5 topographic leads with 9,320 3D renders." />
   <meta property="og:image" content="https://mjsechrest2.github.io/benthos-seafloor-forensics/assets/benthos_v3_intro_hero.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -492,7 +492,7 @@
       <div class="panel">
         <h2>GOM-S01 Synthetic Calibration Suite &amp; Exports</h2>
         <div class="cal-note">
-          <strong>Scope note:</strong> The 23-row table below is a <strong>synthetic calibration suite</strong> anchored to NOAA <code>NF2305 EM712</code> bounds in the Gulf of Mexico to unit-test provenance masking (<code>GEBCO TID 10–17</code>), artifact vetoes, and routing. It is separate from the <span id="calCatalogCount">5,087</span>-record global catalog in the Catalog tab.
+          <strong>Scope note:</strong> The 23-row table below is a <strong>synthetic calibration suite</strong> anchored to NOAA <code>NF2305 EM712</code> bounds in the Gulf of Mexico to unit-test provenance masking (<code>GEBCO TID 10–17</code>), artifact vetoes, and routing. It is separate from the <span id="calCatalogCount">9,330</span>-record global catalog in the Catalog tab.
         </div>
         <div class="kpi-grid" id="labKpiGrid"></div>
         <div class="exports">
@@ -609,7 +609,7 @@
         if (currentFilter.startsWith("tier:")) {
           if (r.source_tier !== currentFilter.slice(5)) return false;
         } else if (currentFilter === "pits") {
-          if (r.category !== "Strange Terrain" && !/Deep Depression|pit/i.test((r.name || "") + " " + (r.hook || ""))) return false;
+          if (r.category !== "Deep Depressions" && r.category !== "Strange Terrain" && !/Deep Depression|pit/i.test((r.name || "") + " " + (r.hook || ""))) return false;
         } else if (currentFilter === "cones") {
           if (!/Seamount Cone/i.test(r.name || "")) return false;
         } else if (currentFilter !== "all") {
@@ -1035,7 +1035,7 @@
           else if (f === "tier:lead") btn.textContent = `GMRT Leads (${_cnt(r => r.source_tier === "lead")})`;
           else if (f === "tier:benchmark") btn.textContent = `Benchmarks (${_cnt(r => r.source_tier === "benchmark")})`;
           else if (f === "cones") btn.textContent = `Seamount Cones (${_cnt(r => /Seamount Cone/i.test(r.name || ""))})`;
-          else if (f === "pits") btn.textContent = `Deep Depressions (${_cnt(r => r.category === "Strange Terrain" || /Deep Depression|pit/i.test((r.name || "") + " " + (r.hook || "")))})`;
+          else if (f === "pits") btn.textContent = `Deep Depressions (${_cnt(r => r.category === "Deep Depressions" || r.category === "Strange Terrain" || /Deep Depression|pit/i.test((r.name || "") + " " + (r.hook || "")))})`;
           else if (f === "Deep Gas Plumes") btn.textContent = `Gas Plumes (${_cnt(r => r.category === "Deep Gas Plumes")})`;
           else if (f === "Ancient Ruins") btn.textContent = `Ancient Ruins (${_cnt(r => r.category === "Ancient Ruins")})`;
         });

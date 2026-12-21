@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Benthos v3.0 — Methodology &amp; Data Limitations</title>
+<title>Benthos v3.0 — Methodology, Controls &amp; Limitations</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
@@ -15,7 +15,7 @@
   }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
-  .wrap { max-width: 860px; margin: 0 auto; padding: 28px 18px 64px; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 28px 18px 64px; }
   a { color: var(--cyan); text-decoration: none; }
   a:hover { text-decoration: underline; }
   h1 { font-family: "Space Grotesk", sans-serif; margin: 10px 0 6px; font-size: 1.9rem; letter-spacing: -0.02em; }
@@ -31,56 +31,45 @@
 <body>
 <div class="wrap">
   <p><a href="index.html">← Back to Benthos v3.0 Portal</a></p>
-  <h1>Methodology &amp; Limitations <span class="ver">v3.0</span></h1>
-  <p style="color:var(--muted);margin-top:0;">Transparent provenance tiers, deterministic artifact vetoes, and known limitations separating cataloged marine sites from automated bathymetric leads.</p>
+  <h1>Methodology &amp; Limitations <span class="ver">v3.0 · BATCH-046-R1</span></h1>
+  <p style="color:var(--muted);margin-top:0;">Transparent provenance tiers, deterministic artifact vetoes, global deduplication, and real-grid control tests across the <strong>9,330-record</strong> global catalog (updated <code>2026-12-21</code>).</p>
 
-  <h2>1. Four Distinct Data Tiers (Never Conflated)</h2>
-  <table>
-    <thead><tr><th>Tier</th><th>Count</th><th>Provenance &amp; Status</th></tr></thead>
-    <tbody>
-      <tr><td><strong>Published / Curated</strong></td><td><code>46</code></td><td>Peer-reviewed hydrothermal fields, cold seeps, gas flares, and submerged archaeological sites sourced from primary literature, NOAA, and USGS.</td></tr>
-      <tr><td><strong>InterRidge v3.4 Vents</strong></td><td><code>647</code></td><td>Deduplicated active and inferred vent sites from the official InterRidge Vents Database v3.4 (Beaulieu &amp; Szafranski, 2020; PANGAEA).</td></tr>
-      <tr><td><strong>Benchmarks &amp; Controls</strong></td><td><code>54</code></td><td>Reference volcanoes, mud volcanoes, coral mounds, routing targets, and honest-null controls used to anchor comparisons.</td></tr>
-      <tr><td><strong>Automated GMRT v4.5 Leads</strong></td><td><code>4,340</code></td><td><strong>Unconfirmed topographic leads</strong> detected by an automated high-pass filter across 1,052 low-resolution GMRT v4.5 ocean corridors. <em>Not verified vents or confirmed new discoveries.</em></td></tr>
-    </tbody>
-  </table>
+  <h2>1. Provenance Tiers (Never Mixed)</h2>
   <div class="card">
-    <p style="margin:0;"><strong>GOM-S01 Synthetic Calibration Suite (<code>GOM-S01</code>):</strong> The Lab Data tab displays a separate <strong>23-tile synthetic test suite</strong> anchored to NOAA <code>NF2305 EM712</code> bounds in the Gulf of Mexico. It exists strictly to unit-test provenance masking, Red-Team vetoes, Watchlist retention, and export parity — it is <em>not</em> part of the 5,087-record global catalog.</p>
+    <table>
+      <tr><th>Tier</th><th>Count</th><th>Definition &amp; Evidentiary Standard</th></tr>
+      <tr><td><strong>InterRidge v3.4</strong></td><td><code>647</code></td><td>Deduplicated global catalog of confirmed/inferred hydrothermal vent fields (Beaulieu &amp; Szafranski, 2020).</td></tr>
+      <tr><td><strong>Published</strong></td><td><code>46</code></td><td>Curated peer-reviewed anomalies (includes all <code>11</code> published Deep Gas Plumes). <code>10</code> records have no self-hosted bathymetry render.</td></tr>
+      <tr><td><strong>Benchmark</strong></td><td><code>54</code></td><td>Known reference/control targets (includes <code>8</code> plume benchmarks and <code>4</code> shallow <code>2–11 m</code> submerged archaeology benchmarks routed to Chthonos with primary DOIs/PDFs).</td></tr>
+      <tr><td><strong>Automated GMRT Lead</strong></td><td><code>8,583</code></td><td><strong>Not verified vents or confirmed new discoveries.</strong> Automated local extrema from low-resolution GMRT v4.5 bathymetry across <code>2,072</code> corridors (<code>1,953</code> yielding surviving leads).</td></tr>
+    </table>
   </div>
 
-  <h2>2. Automated GMRT v4.5 Lead Detection</h2>
+  <h2>2. Automated Detector &amp; Global Audit Hygiene</h2>
   <div class="card">
-    <ul style="margin:0;padding-left:18px;">
-      <li><strong>Grid Source:</strong> GMRT GridServer v4.5 (<code>layer=topo&amp;resolution=low&amp;format=geotiff</code>). Because GMRT blends multibeam sonar with satellite-derived predicted bathymetry (e.g., GEBCO/SRTM15+) outside surveyed tracks, low-resolution cells are <em>not</em> guaranteed to be direct multibeam soundings.</li>
-      <li><strong>Filter:</strong> Residual relief computed as <code>gaussian_filter(σ=2.0) − gaussian_filter(σ=30.0)</code>; local extrema extracted in a <code>21 × 21</code> window with <code>|residual| ≥ 420 m</code>.</li>
-      <li><strong>Guards:</strong> Ocean-only corridors (median ≤ <code>−500 m</code>, patch max &lt; <code>−25 m</code>), minimum depth <code>≥ 25 m</code>, strictly non-antimeridian bounding boxes (<code>lon ∈ [−178, 178]</code>, <code>lat ∈ [−65, 70]</code>), <code>≥ 5.0 km</code> separation from existing catalog entries, and <code>≥ 16.0 km</code> within-corridor spacing.</li>
-      <li><strong>Red-Team Purge:</strong> During the v3.0 audit, <strong>13 shallow/emergent-land false positives</strong> (<code>depth_m &lt; 25 m</code>, including two above-sea-level island tips at <code>−32 m</code> and <code>−31 m</code>) were removed from the ledger and rendered asset directory.</li>
+    <ul>
+      <li><strong>Grid &amp; filter:</strong> GMRT v4.5 <code>layer=topo&amp;resolution=low</code> (mean pixel spacing <code>~459 m</code>), high-pass Gaussian residual <code>sigma=2.0 − sigma=30.0</code>, <code>21×21</code> extrema window, <code>|residual| ≥ 420 m</code>, <code>depth ≥ 25 m</code>.</li>
+      <li><strong>Feature classes:</strong> Positive peaks (<code>resid ≥ +420 m</code>) are labeled <code>Volcanoes</code> (<code>7,810</code> leads); negative pits (<code>resid ≤ -420 m</code>) are uniformly labeled <code>Deep Depressions</code> (<code>773</code> leads). Zero automated leads are labeled gas plumes or ancient ruins.</li>
+      <li><strong>Purges applied:</strong> <code>13</code> shallow/emergent-land (<code>&lt;25 m</code>) false positives purged, <code>1</code> isolated ping spike (<code>BEN-HNT-4564</code>) purged, and <strong><code>571</code> duplicate leads within <code>16.0 km</code></strong> (both within-corridor and cross-corridor) purged in Batch 046-R1.</li>
+      <li><strong>Verified dedup invariants:</strong> <code>0</code> lead-vs-cataloged pairs under <code>5.0 km</code>; <code>0</code> lead-vs-lead pairs under <code>16.0 km</code>.</li>
+      <li><strong>Structured provenance:</strong> Every surviving lead carries <code>source_grid</code>, <code>detector_params</code>, <code>dedup_guards</code>, <code>audit_status</code>, and <code>gmrt_cached_on_vm</code> fields in <code>docs/data/real_finds_portal.json</code>.</li>
     </ul>
   </div>
 
-  <h2>3. Multi-Physics Pipeline &amp; Provenance Mask (<code>GOM-S01</code> Calibration)</h2>
-  <table>
-    <thead><tr><th>Family</th><th>Trigger Threshold</th><th>Physical Basis</th></tr></thead>
-    <tbody>
-      <tr><td>Multibeam Bathymetry</td><td><code>|z| ≥ 3.0</code> residual relief</td><td>Direct acoustic travel-time geometry (<code>TID 10–17</code>)</td></tr>
-      <tr><td>Acoustic Backscatter</td><td><code>|ΔdB| ≥ 4.0</code></td><td>Seafloor impedance &amp; roughness</td></tr>
-      <tr><td>Water-Column Flares</td><td><code>SNR ≥ 6.0</code></td><td>Mid-water acoustic scattering</td></tr>
-      <tr><td>Gravity / Magnetic Residuals</td><td><code>|nT| ≥ 25</code> or <code>|mGal| ≥ 2.5</code></td><td>Ferrous dipole or density contrast</td></tr>
-      <tr><td>Repeat-Pass Diffs</td><td><code>|Δm| ≥ 0.8 m</code></td><td>Multi-epoch elevation / scour change</td></tr>
-    </tbody>
-  </table>
+  <h2>3. Real-Grid Control &amp; Blind Injection Test</h2>
   <div class="card">
-    <p style="margin:0;">In the calibration engine, Red-Team vetoes drop nadir stripes (ratio <code>&gt; 2.50</code>), sound-velocity refraction bows (<code>R² &gt; 0.78</code>), swath seam steps (<code>&gt; 1.80 m</code>), and Haversine collisions (<code>&lt; 250 m</code>). Cross-program handoffs route metallic/hull hits to <a href="https://mjsechrest2.github.io/pelagos-shipwreck-forensics/">Pelagos</a> and submerged shoreline/terrace hits to <a href="https://mjsechrest2.github.io/chthonos-archaeological-forensics/">Chthonos</a>.</p>
+    <p>Evaluated across <code>60</code> cached real GMRT v4.5 GeoTIFF corridors (<code>engine/blind_test_gmrt.py</code> → <code>docs/data/blind_test_report.json</code>):</p>
+    <table>
+      <tr><th>Control Test</th><th>Tested</th><th>Result</th><th>Interpretation</th></tr>
+      <tr><td>Signal-injection recall (all amplitudes)</td><td><code>269</code></td><td><strong><code>82.5%</code></strong> (<code>222/269</code>)</td><td>+550 m: <code>52.8%</code> · +800 m: <code>98.2%</code> · +1,200 m: <code>100.0%</code> · −550 m: <code>64.3%</code> · −800 m: <code>98.1%</code></td></tr>
+      <tr><td>Flat abyssal-plain FPR (<code>&lt;150 m</code> range)</td><td><code>36</code></td><td><strong><code>0.0%</code></strong> (<code>0</code> false alarms)</td><td>Zero false alarms on quiet real-grid ocean floor windows.</td></tr>
+    </table>
+    <p style="color:var(--muted);font-size:0.86rem;margin-bottom:0;"><strong>Honest limit:</strong> Zero InterRidge v3.4 vents fall inside the 60 cached Batch 046 GeoTIFFs, so held-out InterRidge vent recall is not yet measured on GMRT low-res grids. Because GMRT <code>low</code> blends multibeam swaths with smooth predicted bathymetry from satellite gravity, individual topographic leads require high-resolution multibeam confirmation before any geological classification.</p>
   </div>
 
-  <h2>4. Primary Citations</h2>
+  <h2>4. Threshold Sensitivity (5 Corridors, Raw Pre-Dedup Extrema)</h2>
   <div class="card">
-    <ul style="margin:0;padding-left:18px;">
-      <li>Ryan, W. B. F. et al. (2009). Global Multi-Resolution Topography (GMRT) synthesis. <em>Geochem. Geophys. Geosyst.</em>, 10, Q03014. (GMRT v4.5, Lamont-Doherty Earth Observatory.)</li>
-      <li>Beaulieu, S. E., &amp; Szafranski, K. M. (2020). <em>InterRidge Global Database of Active Submarine Hydrothermal Vent Fields, Version 3.4.</em> PANGAEA.</li>
-      <li>The Nippon Foundation–GEBCO Seabed 2030 Project / IHO (April 2026): <code>28.7%</code> mapped at modern high resolution (<code>71.3%</code> unmapped).</li>
-      <li>Live 3D Explorer tiles: AWS / Mapzen Terrarium RGB elevation tiles (derived from ETOPO1 / SRTM).</li>
-    </ul>
+    <p>Lead counts and cone-vs-depression ratio depend strongly on the <code>420 m</code> cutoff: halving to <code>210 m</code> yields <code>317</code> raw extrema (<code>188+/129−</code>), the live <code>420 m</code> setting yields <code>96</code> (<code>72+/24−</code>), and doubling to <code>840 m</code> yields <code>27</code> (<code>27+/0−</code>, 100% peaks).</p>
   </div>
 </div>
 </body>
