@@ -184,3 +184,25 @@ class TestTiffAndEmodnet(unittest.TestCase):
         self.assertEqual(tif.height, 2)
         self.assertAlmostEqual(float(tif.array[0, 0]), -10.5)
         self.assertAlmostEqual(float(tif.array[1, 1]), -40.0)
+
+
+class TestColocatedPolarity(unittest.TestCase):
+    def test_unrelated_opposite_slope_does_not_flip(self):
+        lo = np.zeros((30, 30), dtype=np.float64)
+        hi = np.zeros((30, 30), dtype=np.float64)
+        # Negative graben centered at (15, 10)
+        lo[12:18, 8:13] = -400.0
+        hi[12:18, 8:13] = -350.0
+        # Unrelated positive island elsewhere in the tile (stronger than graben)
+        hi[2:8, 22:28] = 900.0
+        res = compare_resolutions(lo, hi, dx_m=100.0, dy_m=100.0, fetch_complete=True, coverage_pct=100.0)
+        self.assertFalse(res["polarity_flipped"])
+
+    def test_inverted_feature_core_flips(self):
+        lo = np.zeros((20, 20), dtype=np.float64)
+        hi = np.zeros((20, 20), dtype=np.float64)
+        lo[7:13, 7:13] = 500.0
+        hi[7:13, 7:13] = -400.0
+        res = compare_resolutions(lo, hi, dx_m=100.0, dy_m=100.0, fetch_complete=True, coverage_pct=100.0)
+        self.assertTrue(res["polarity_flipped"])
+        self.assertEqual(res["status"], VerificationStatus.NOT_REPRODUCED.value)

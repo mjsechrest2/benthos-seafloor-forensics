@@ -4,7 +4,8 @@ Implements the physical-scale matched DoG comparison rubric:
 - Relief-weighted centroid offset (delta_d_km)
 - Polarity-aligned high-pass relief ratio (hp_ratio)
 - Footprint IoU at 50% peak relief (iou_50)
-- Aspect-ratio log delta (delta_alpha_log)
+- Co-located polarity check inside the reference feature mask (avoids false
+  flips from unrelated steep slopes/islands elsewhere in the tile)
 - Hard coverage guard blocking NOT_REPRODUCED / HIGH_RES_REPRODUCED / MORPHOLOGY_CHANGED
   when coverage is insufficient or fetch is incomplete.
 """
@@ -48,12 +49,16 @@ def _weighted_centroid_and_iou(
 
     lo_peak = float(np.nanmax(lo_p))
     hi_peak = float(np.nanmax(hi_p))
-    hi_min = float(np.nanmin(hi_p))
-    polarity_flipped = (hi_peak <= 0) or (abs(hi_min) > 1.5 * max(hi_peak, 1e-6))
+
+    lo_mask = common & (lo_p >= 0.5 * lo_peak)
+    # Co-located polarity check: measure high-res mean inside the low-res feature core
+    # so unrelated opposite-sign slopes (e.g., adjacent islands) do not trigger false flips.
+    hi_in_core = hi_p[lo_mask]
+    hi_core_mean = float(np.nanmean(hi_in_core)) if hi_in_core.size else hi_peak
+    polarity_flipped = (hi_peak <= 0) or (hi_core_mean < 0)
 
     hp_ratio = (hi_peak / lo_peak) if abs(lo_peak) > 1e-6 else None
 
-    lo_mask = common & (lo_p >= 0.5 * lo_peak)
     hi_mask = common & (hi_p >= 0.5 * max(hi_peak, 1e-6))
 
     inter = int(np.sum(lo_mask & hi_mask))

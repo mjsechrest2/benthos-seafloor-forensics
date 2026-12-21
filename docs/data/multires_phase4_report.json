@@ -1,0 +1,299 @@
+{
+  "schema_version": "1.0.0",
+  "generated_date": "2026-12-21",
+  "portal_batch_id": "BATCH-046-R1",
+  "portal_total_finds": 9330,
+  "status_counts": {
+    "HIGH_RES_REPRODUCED": 8,
+    "MORPHOLOGY_CHANGED": 7
+  },
+  "emodnet_results": {
+    "BEN-MED-R001": {
+      "shape_emodnet": [
+        230,
+        230
+      ],
+      "shape_gmrt": [
+        547,
+        439
+      ],
+      "cell_m_emodnet": 104.9,
+      "cell_m_gmrt": 48.8,
+      "emodnet_valid_pct": 100.0,
+      "gmrt_swath_pct": 16.29,
+      "valid_frac": 1.0,
+      "hp_low_peak_m": 606.74,
+      "hp_high_peak_m": 597.02,
+      "hp_ratio": 0.984,
+      "centroid_offset_km": 1.525,
+      "iou_50": 0.6375,
+      "polarity_flipped": false,
+      "status": "HIGH_RES_REPRODUCED",
+      "geological_confirmation": false
+    },
+    "BEN-MED-R002": {
+      "shape_emodnet": [
+        231,
+        231
+      ],
+      "shape_gmrt": [
+        547,
+        438
+      ],
+      "cell_m_emodnet": 104.5,
+      "cell_m_gmrt": 48.9,
+      "emodnet_valid_pct": 100.0,
+      "gmrt_swath_pct": 16.78,
+      "valid_frac": 1.0,
+      "hp_low_peak_m": 331.01,
+      "hp_high_peak_m": 338.56,
+      "hp_ratio": 1.0228,
+      "centroid_offset_km": 2.465,
+      "iou_50": 0.6827,
+      "polarity_flipped": false,
+      "status": "MORPHOLOGY_CHANGED",
+      "geological_confirmation": false
+    },
+    "BEN-MED-R003": {
+      "shape_emodnet": [
+        230,
+        230
+      ],
+      "shape_gmrt": [
+        547,
+        440
+      ],
+      "cell_m_emodnet": 105.0,
+      "cell_m_gmrt": 48.8,
+      "emodnet_valid_pct": 100.0,
+      "gmrt_swath_pct": 19.83,
+      "valid_frac": 1.0,
+      "hp_low_peak_m": -485.36,
+      "hp_high_peak_m": -320.97,
+      "hp_ratio": 0.6613,
+      "centroid_offset_km": 1.049,
+      "iou_50": 0.5413,
+      "polarity_flipped": false,
+      "status": "MORPHOLOGY_CHANGED",
+      "geological_confirmation": false
+    },
+    "BEN-BLK-R001": {
+      "shape_emodnet": [
+        230,
+        230
+      ],
+      "shape_gmrt": [
+        614,
+        440
+      ],
+      "cell_m_emodnet": 99.9,
+      "cell_m_gmrt": 43.5,
+      "emodnet_valid_pct": 100.0,
+      "gmrt_swath_pct": 91.52,
+      "valid_frac": 1.0,
+      "hp_low_peak_m": -602.99,
+      "hp_high_peak_m": -507.04,
+      "hp_ratio": 0.8409,
+      "centroid_offset_km": 1.588,
+      "iou_50": 0.8415,
+      "polarity_flipped": false,
+      "status": "HIGH_RES_REPRODUCED",
+      "geological_confirmation": false
+    },
+    "BEN-IRV-582": {
+      "shape_emodnet": [
+        230,
+        230
+      ],
+      "shape_gmrt": [
+        563,
+        438
+      ],
+      "cell_m_emodnet": 103.7,
+      "cell_m_gmrt": 47.6,
+      "emodnet_valid_pct": 100.0,
+      "gmrt_swath_pct": 0.0,
+      "valid_frac": 1.0,
+      "hp_low_peak_m": 1177.91,
+      "hp_high_peak_m": 1079.74,
+      "hp_ratio": 0.9167,
+      "centroid_offset_km": 1.02,
+      "iou_50": 0.8279,
+      "polarity_flipped": false,
+      "status": "HIGH_RES_REPRODUCED",
+      "geological_confirmation": false
+    }
+  },
+  "noaa_dem_all_results": {
+    "BEN-JDF-C003": {
+      "winner_layer": "northern_california_36_msl_2005",
+      "winner_datum": "Sea Level",
+      "cell_m_dem_all": 89.7,
+      "cell_m_gmrt": 43.5,
+      "dem_valid_pct": 100.0,
+      "gmrt_swath_pct": 99.67,
+      "valid_frac": 1.0,
+      "hp_low_peak_m": 681.52,
+      "hp_high_peak_m": 675.85,
+      "hp_ratio": 0.9917,
+      "centroid_offset_km": 0.974,
+      "iou_50": 0.9041,
+      "polarity_flipped": false,
+      "status": "HIGH_RES_REPRODUCED",
+      "geological_confirmation": false
+    },
+    "BEN-JDF-R001": {
+      "winner_layer": "northern_california_36_msl_2005",
+      "winner_datum": "Sea Level",
+      "cell_m_dem_all": 89.7,
+      "cell_m_gmrt": 43.5,
+      "dem_valid_pct": 100.0,
+      "gmrt_swath_pct": 99.67,
+      "valid_frac": 1.0,
+      "hp_low_peak_m": 262.12,
+      "hp_high_peak_m": 249.77,
+      "hp_ratio": 0.9529,
+      "centroid_offset_km": 0.35,
+      "iou_50": 0.9629,
+      "polarity_flipped": false,
+      "status": "MORPHOLOGY_CHANGED",
+      "geological_confirmation": false
+    },
+    "BEN-JDF-C001": {
+      "winner_layer": "northern_california_36_msl_2005",
+      "winner_datum": "Sea Level",
+      "cell_m_dem_all": 88.8,
+      "cell_m_gmrt": 42.5,
+      "dem_valid_pct": 100.0,
+      "gmrt_swath_pct": 99.68,
+      "valid_frac": 1.0,
+      "hp_low_peak_m": 363.51,
+      "hp_high_peak_m": 358.34,
+      "hp_ratio": 0.9858,
+      "centroid_offset_km": 0.329,
+      "iou_50": 0.9428,
+      "polarity_flipped": false,
+      "status": "MORPHOLOGY_CHANGED",
+      "geological_confirmation": false
+    },
+    "BEN-JDF-C002": {
+      "winner_layer": "british_columbia_3sec",
+      "winner_datum": "MSL",
+      "cell_m_dem_all": 87.5,
+      "cell_m_gmrt": 40.9,
+      "dem_valid_pct": 100.0,
+      "gmrt_swath_pct": 99.69,
+      "valid_frac": 1.0,
+      "hp_low_peak_m": 258.65,
+      "hp_high_peak_m": 276.48,
+      "hp_ratio": 1.069,
+      "centroid_offset_km": 0.592,
+      "iou_50": 0.8585,
+      "polarity_flipped": false,
+      "status": "MORPHOLOGY_CHANGED",
+      "geological_confirmation": false
+    },
+    "BEN-IRV-499": {
+      "winner_layer": "northern_california_36_msl_2005",
+      "winner_datum": "Sea Level",
+      "cell_m_dem_all": 87.5,
+      "cell_m_gmrt": 40.9,
+      "dem_valid_pct": 100.0,
+      "gmrt_swath_pct": 99.54,
+      "valid_frac": 1.0,
+      "hp_low_peak_m": 270.98,
+      "hp_high_peak_m": 267.19,
+      "hp_ratio": 0.986,
+      "centroid_offset_km": 1.1,
+      "iou_50": 0.8307,
+      "polarity_flipped": false,
+      "status": "MORPHOLOGY_CHANGED",
+      "geological_confirmation": false
+    },
+    "BEN-IRV-054": {
+      "winner_layer": "crm_vol10_2023",
+      "winner_datum": "EGM 2008",
+      "cell_m_dem_all": 101.7,
+      "cell_m_gmrt": 57.5,
+      "dem_valid_pct": 100.0,
+      "gmrt_swath_pct": 99.78,
+      "valid_frac": 1.0,
+      "hp_low_peak_m": 1654.48,
+      "hp_high_peak_m": 1946.74,
+      "hp_ratio": 1.1767,
+      "centroid_offset_km": 0.767,
+      "iou_50": 0.7733,
+      "polarity_flipped": false,
+      "status": "HIGH_RES_REPRODUCED",
+      "geological_confirmation": false
+    },
+    "BEN-HNT-4071": {
+      "winner_layer": "oahu_hi_mhw",
+      "winner_datum": "MHW",
+      "cell_m_dem_all": 101.0,
+      "cell_m_gmrt": 56.6,
+      "dem_valid_pct": 100.0,
+      "gmrt_swath_pct": 99.58,
+      "valid_frac": 1.0,
+      "hp_low_peak_m": 1014.86,
+      "hp_high_peak_m": 1050.17,
+      "hp_ratio": 1.0348,
+      "centroid_offset_km": 2.42,
+      "iou_50": 0.704,
+      "polarity_flipped": false,
+      "status": "HIGH_RES_REPRODUCED",
+      "geological_confirmation": false
+    },
+    "BEN-HNT-4072": {
+      "winner_layer": "crm_vol10_2023",
+      "winner_datum": "EGM 2008",
+      "cell_m_dem_all": 100.9,
+      "cell_m_gmrt": 56.5,
+      "dem_valid_pct": 100.0,
+      "gmrt_swath_pct": 99.79,
+      "valid_frac": 1.0,
+      "hp_low_peak_m": -1274.81,
+      "hp_high_peak_m": -1232.66,
+      "hp_ratio": 0.9669,
+      "centroid_offset_km": 0.721,
+      "iou_50": 0.8819,
+      "polarity_flipped": false,
+      "status": "HIGH_RES_REPRODUCED",
+      "geological_confirmation": false
+    },
+    "BEN-HNT-4273": {
+      "winner_layer": "crm_vol10_2023",
+      "winner_datum": "EGM 2008",
+      "cell_m_dem_all": 100.8,
+      "cell_m_gmrt": 56.5,
+      "dem_valid_pct": 100.0,
+      "gmrt_swath_pct": 99.58,
+      "valid_frac": 1.0,
+      "hp_low_peak_m": -1231.12,
+      "hp_high_peak_m": -792.72,
+      "hp_ratio": 0.6439,
+      "centroid_offset_km": 1.761,
+      "iou_50": 0.6378,
+      "polarity_flipped": false,
+      "status": "MORPHOLOGY_CHANGED",
+      "geological_confirmation": false
+    },
+    "BEN-HNT-4070": {
+      "winner_layer": "crm_vol10_2023",
+      "winner_datum": "EGM 2008",
+      "cell_m_dem_all": 100.7,
+      "cell_m_gmrt": 56.4,
+      "dem_valid_pct": 100.0,
+      "gmrt_swath_pct": 99.58,
+      "valid_frac": 1.0,
+      "hp_low_peak_m": 1064.39,
+      "hp_high_peak_m": 1112.29,
+      "hp_ratio": 1.045,
+      "centroid_offset_km": 0.216,
+      "iou_50": 0.9432,
+      "polarity_flipped": false,
+      "status": "HIGH_RES_REPRODUCED",
+      "geological_confirmation": false
+    }
+  }
+}
