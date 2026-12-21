@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "generated_date": "2026-12-21",
+  "portal_batch_id": "BATCH-046-R1",
+  "portal_total_finds": 9330,
+  "attempted": 47,
+  "added": 47,
+  "error_count": 0,
+  "errors": {},
+  "total_verified_records": 62,
+  "status_counts": {
+    "HIGH_RES_REPRODUCED": 40,
+    "MORPHOLOGY_CHANGED": 22
+  }
+}
