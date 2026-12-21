@@ -57,6 +57,7 @@ def _weighted_centroid_and_iou(
     hi_core_mean = float(np.nanmean(hi_in_core)) if hi_in_core.size else hi_peak
     polarity_flipped = (hi_peak <= 0) or (hi_core_mean < 0)
 
+    hi_std = float(np.nanstd(hi_p[common]))
     hp_ratio = (hi_peak / lo_peak) if abs(lo_peak) > 1e-6 else None
 
     hi_mask = common & (hi_p >= 0.5 * max(hi_peak, 1e-6))
@@ -92,6 +93,7 @@ def _weighted_centroid_and_iou(
         "centroid_offset_km": round(centroid_offset_km, 3) if centroid_offset_km is not None else None,
         "iou_50": round(iou_50, 4),
         "polarity_flipped": bool(polarity_flipped),
+        "hi_flat_fill": bool(hi_std < 1e-3),
     }
 
 
@@ -107,6 +109,8 @@ def classify_verification(
     if not fetch_complete or cov < MIN_REPRO_COVERAGE_PCT:
         return VerificationStatus.INSUFFICIENT_COVERAGE
     if direct_sonar_frac is not None and direct_sonar_frac < 0.50:
+        return VerificationStatus.INSUFFICIENT_COVERAGE
+    if metrics.get("hi_flat_fill"):
         return VerificationStatus.INSUFFICIENT_COVERAGE
     if metrics.get("valid_frac", 0.0) < 0.70:
         return VerificationStatus.INSUFFICIENT_COVERAGE

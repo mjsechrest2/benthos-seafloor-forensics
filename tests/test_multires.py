@@ -206,3 +206,11 @@ class TestColocatedPolarity(unittest.TestCase):
         res = compare_resolutions(lo, hi, dx_m=100.0, dy_m=100.0, fetch_complete=True, coverage_pct=100.0)
         self.assertTrue(res["polarity_flipped"])
         self.assertEqual(res["status"], VerificationStatus.NOT_REPRODUCED.value)
+
+    def test_flat_fill_returns_insufficient_coverage(self):
+        lo = np.zeros((20, 20), dtype=np.float64)
+        lo[7:13, 7:13] = 500.0
+        hi = np.zeros((20, 20), dtype=np.float64)
+        res = compare_resolutions(lo, hi, dx_m=100.0, dy_m=100.0, fetch_complete=True, coverage_pct=100.0)
+        self.assertTrue(res["hi_flat_fill"])
+        self.assertEqual(res["status"], VerificationStatus.INSUFFICIENT_COVERAGE.value)

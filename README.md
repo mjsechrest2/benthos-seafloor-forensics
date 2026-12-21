@@ -26,5 +26,5 @@ python3 engine/verify_all_v3.py
 See [CHANGELOG.md](CHANGELOG.md) for the complete version bridge (`v1.0 → v2.0 → v3.0 Batch 046-R1`) and [Methodology & Limitations](https://mjsechrest2.github.io/benthos-seafloor-forensics/methodology.html) for full caveats.
 
 ## Multi-Resolution Bathymetry Verification
-- Isolated sidecar `docs/data/multires_evidence.json` verifies **202** records across EMODnet Europe (`83`), Cascadia (`62`), and Hawaii (`57`) using **EMODnet DTM 2024 WCS 2.0.1** and **NOAA NCEI `DEM_all`**: **161 `HIGH_RES_REPRODUCED`**, **41 `MORPHOLOGY_CHANGED`**, **0 `NOT_REPRODUCED`** (`geological_confirmation=false`).
+- Isolated sidecar `docs/data/multires_evidence.json` covers **229** records across EMODnet (`83` Europe + `27` expanded bbox), Cascadia (`62`), and Hawaii (`57`): **168 `HIGH_RES_REPRODUCED`**, **51 `MORPHOLOGY_CHANGED`**, **9 `INSUFFICIENT_COVERAGE`** (flat-fill tiles outside EMODnet footprint), **1 `NOT_REPRODUCED`** (`geological_confirmation=false`).
 - Section 6 resolution-sensitivity and flat-shelf negative-control report: `docs/data/multires_sensitivity_report.json` (`0/2` false positives).
